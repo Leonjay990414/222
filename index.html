@@ -3,1590 +3,1726 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>敬愛的小惠 你惠不惠再惠來 我們惠想你的</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Noto Sans TC -->
+  <title>敬愛的小惠 你惠不惠再惠來 我們惠想你的｜行程投票</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Noto Sans TC"', 'sans-serif'],
-          },
-          colors: {
-            cream: '#FFFBF7',
-            pastelBlue: '#E0F2FE',
-            pastelPink: '#FCE7F3',
-            pastelYellow: '#FEF3C7',
-            pastelLavender: '#EDE9FE',
-            coral: '#FB7185',
-            roseDeep: '#E11D48',
-          },
-          boxShadow: {
-            soft: '0 8px 30px rgba(251, 113, 133, 0.14)',
-            card: '0 6px 24px rgba(15, 23, 42, 0.06)',
-            logo: '0 4px 12px rgba(15, 23, 42, 0.12)',
-          }
-        }
-      }
-    }
-  </script>
   <style>
-    body {
-      background-color: #FFFBF7;
-      background-image:
-        radial-gradient(at 10% 10%, #FCE7F3 0px, transparent 35%),
-        radial-gradient(at 90% 5%, #E0F2FE 0px, transparent 35%),
-        radial-gradient(at 50% 90%, #FEF3C7 0px, transparent 40%);
-      background-attachment: fixed;
-      scroll-behavior: smooth;
+    :root {
+      --bg: #FFFBF7;
+      --surface: #FFFFFF;
+      --pastel-blue: #E0F2FE;
+      --pastel-pink: #FCE7F3;
+      --pastel-yellow: #FEF3C7;
+      --pastel-mint: #DCFCE7;
+      --pastel-lavender: #EDE9FE;
+      --accent: #FB7185;
+      --accent-dark: #E11D48;
+      --accent-soft: #FFE4E6;
+      --text: #334155;
+      --muted: #64748B;
+      --border: #F1E5DF;
+      --shadow: 0 10px 30px rgba(251, 113, 133, 0.10);
+      --radius: 22px;
     }
 
-    /* 1. Sliding Nav Highlight (選單滑塊跟隨) */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(252, 231, 243, 0.75), transparent 36%),
+        radial-gradient(circle at 90% 15%, rgba(224, 242, 254, 0.8), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(254, 243, 199, 0.65), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== PDF 效果 1：選單滑塊跟隨 (Sliding Nav Highlight) ===== */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 12px 16px;
+      backdrop-filter: blur(14px);
+      background: rgba(255, 251, 247, 0.82);
+      border-bottom: 1px solid rgba(251, 113, 133, 0.12);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-mini {
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
     .sliding-nav {
       position: relative;
       display: inline-flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(251, 113, 133, 0.22);
-      border-radius: 9999px;
-      padding: 4px;
+      padding: 5px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      max-width: 100%;
+      overflow-x: auto;
     }
-    .sliding-nav-pill {
+    .nav-pill {
       position: absolute;
-      top: 4px;
-      bottom: 4px;
+      top: 5px;
+      bottom: 5px;
       left: 0;
-      border-radius: 9999px;
-      background: linear-gradient(135deg, #FB7185, #E11D48);
-      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
-      transition: transform 0.4s cubic-bezier(.2, .9, .3, 1.1), width 0.4s cubic-bezier(.2, .9, .3, 1.1);
-      pointer-events: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FB7185, #F472B6);
+      transition: transform 0.4s cubic-bezier(.2,.9,.3,1.1), width 0.4s cubic-bezier(.2,.9,.3,1.1);
       z-index: 0;
+      pointer-events: none;
     }
-    .sliding-nav-btn {
+    .sliding-nav a, .sliding-nav button {
       position: relative;
       z-index: 1;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      text-decoration: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
       transition: color 0.25s ease;
     }
-    .sliding-nav-btn.is-highlighted {
-      color: #ffffff !important;
+    .sliding-nav a.active, .sliding-nav button.active {
+      color: #FFFFFF;
     }
 
-    /* 2. Step Progress (步驟進度條) */
-    .step-track {
+    /* ===== 主容器 ===== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 110px;
+    }
+
+    /* ===== Hero 區塊 ===== */
+    .hero {
+      text-align: center;
+      padding: 40px 24px 32px;
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.92), rgba(252,231,243,0.72), rgba(224,242,254,0.75));
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
       position: relative;
+      overflow: hidden;
     }
-    .step-line-bg {
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      color: var(--accent-dark);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 4px 14px rgba(251,113,133,0.16);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(1.65rem, 4vw, 2.55rem);
+      font-weight: 900;
+      color: #1E293B;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .hero-slogan {
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 18px;
+    }
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .hero-meta span {
+      background: rgba(255,255,255,0.85);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    /* ===== PDF 效果 2：步驟進度條 (Step Progress) ===== */
+    .step-progress-wrap {
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 20px 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      margin-bottom: 34px;
+    }
+    .step-progress {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .step-line-bg, .step-line-fill {
       position: absolute;
-      top: 18px;
-      left: 12.5%;
-      right: 12.5%;
+      top: 19px;
+      left: 30px;
+      right: 30px;
       height: 4px;
-      background: #F1F5F9;
-      border-radius: 9999px;
-      z-index: 0;
+      border-radius: 999px;
     }
+    .step-line-bg { background: #F1F5F9; z-index: 0; }
     .step-line-fill {
-      position: absolute;
-      top: 0;
-      left: 0;
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, #38BDF8, #FB7185, #A855F7, #F59E0B);
-      border-radius: 9999px;
-      transform-origin: left center;
+      background: linear-gradient(90deg, #FB7185, #38BDF8);
+      transform-origin: left;
       transform: scaleX(0);
-      transition: transform 0.5s cubic-bezier(.2, .8, .2, 1);
+      transition: transform 0.5s cubic-bezier(.2,.9,.3,1);
+      z-index: 1;
+    }
+    .step-item {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      min-width: 68px;
     }
     .step-dot {
-      transition: transform 0.35s cubic-bezier(.3, 1.4, .5, 1), background-color 0.35s ease, box-shadow 0.35s ease;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #F1F5F9;
+      color: #94A3B8;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15,23,42,0.08);
+      transition: all 0.35s ease;
     }
     .step-item.on .step-dot {
-      transform: scale(1.12);
-      box-shadow: 0 0 0 6px rgba(251, 113, 133, 0.2);
+      background: var(--pastel-pink);
+      color: var(--accent-dark);
+      transform: scale(1.1);
+      box-shadow: 0 0 0 5px rgba(251, 113, 133, 0.22);
     }
     .step-item.done .step-dot {
-      background-color: #E11D48 !important;
-      color: #ffffff !important;
-      border-color: #E11D48 !important;
+      background: linear-gradient(135deg, #FB7185, #F472B6);
+      color: #FFFFFF;
+      animation: popCheck 0.4s cubic-bezier(.3,1.5,.5,1);
     }
-    .step-check {
-      display: none;
+    @keyframes popCheck {
+      0% { transform: scale(0.7); }
+      60% { transform: scale(1.15); }
+      100% { transform: scale(1); }
     }
-    .step-item.done .step-num {
-      display: none;
+    .step-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
     }
-    .step-item.done .step-check {
-      display: inline-block;
-      animation: checkPop 0.38s cubic-bezier(.3, 1.6, .5, 1) forwards;
-    }
-    @keyframes checkPop {
-      0% { transform: scale(0); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
+    .step-item.done .step-label, .step-item.on .step-label { color: #1E293B; }
 
-    /* 3. Gentle Fade Up (柔和上浮) */
+    /* ===== PDF 效果 3：柔和上浮 (Gentle Fade Up) ===== */
     .fade-up {
       opacity: 0;
       transform: translateY(18px);
-      transition: opacity 0.85s cubic-bezier(.22, 1, .36, 1), transform 0.85s cubic-bezier(.22, 1, .36, 1);
+      transition: opacity 0.8s cubic-bezier(.22,1,.36,1), transform 0.8s cubic-bezier(.22,1,.36,1);
     }
-    .fade-up.in-view {
+    .fade-up.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* 4. Segmented Control (分段控制器) */
-    .seg-control {
+    /* ===== 區塊標題 ===== */
+    section.vote-section {
+      margin-bottom: 46px;
+      scroll-margin-top: 86px;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .section-head h2 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #1E293B;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--pastel-blue);
+      color: #0369A1;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .section-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ===== PDF 效果 4：分段控制器 (Segmented Control) ===== */
+    .segmented-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .segmented {
       position: relative;
       display: inline-flex;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid #F1F5F9;
       padding: 4px;
-      border-radius: 9999px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+      overflow-x: auto;
+      max-width: 100%;
     }
     .seg-slider {
       position: absolute;
       top: 4px;
       bottom: 4px;
       left: 0;
-      border-radius: 9999px;
-      transform: translateX(var(--seg-x, 4px));
-      width: var(--seg-w, 60px);
-      transition: transform 0.45s cubic-bezier(.5, 1.5, .5, 1), width 0.45s cubic-bezier(.5, 1.5, .5, 1);
-      pointer-events: none;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: transform 0.45s cubic-bezier(.5,1.5,.5,1), width 0.45s cubic-bezier(.5,1.5,.5,1);
       z-index: 0;
     }
-    .seg-btn {
+    .segmented button {
       position: relative;
       z-index: 1;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
       white-space: nowrap;
       transition: color 0.25s ease;
     }
+    .segmented button.active { color: #FFFFFF; }
 
-    /* 5. Spotlight Card (光暈邊框卡片) */
-    .spotlight-card {
-      position: relative;
-      overflow: hidden;
-      --x: -999px;
-      --y: -999px;
+    .search-input {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.9rem;
+      min-width: 220px;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
     }
-    .spotlight-card::before {
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(251,113,133,0.15);
+    }
+
+    /* ===== PDF 效果 5 & 6：光暈邊框卡片 (Spotlight Card) + 聚焦淡化其他 (Focus Dim Siblings) ===== */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .card-grid.two-col {
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    }
+    .card-grid.dinner-grid {
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card-grid:hover .spot-card:not(:hover) {
+      opacity: 0.78;
+      transform: scale(0.98);
+    }
+    .spot-card {
+      position: relative;
+      background: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 2px solid var(--border);
+      box-shadow: 0 8px 22px rgba(15,23,42,0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(.22,1,.36,1), opacity 0.35s ease, border-color 0.25s ease, box-shadow 0.35s ease;
+    }
+    .spot-card::before {
       content: "";
       position: absolute;
       inset: 0;
-      padding: 2px;
       border-radius: inherit;
-      background: radial-gradient(280px circle at var(--x) var(--y), rgba(251, 113, 133, 0.78), rgba(56, 189, 248, 0.45) 45%, transparent 72%);
+      padding: 2px;
+      background: radial-gradient(280px circle at var(--x, -200px) var(--y, -200px), rgba(251, 113, 133, 0.55), transparent 65%);
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      z-index: 2;
     }
-    .spotlight-card::after {
+    .spot-card::after {
       content: "";
       position: absolute;
       inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(260px circle at var(--x) var(--y), rgba(252, 231, 243, 0.35), transparent 65%);
+      background: radial-gradient(260px circle at var(--x, -200px) var(--y, -200px), rgba(252, 231, 243, 0.35), transparent 65%);
       pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      z-index: 1;
+      z-index: 0;
     }
-    .spotlight-grid:hover .spotlight-card::before,
-    .spotlight-grid:hover .spotlight-card::after {
-      opacity: 1;
+    .spot-card > * { position: relative; z-index: 1; }
+    .spot-card:hover {
+      transform: translateY(-4px) scale(1.015);
+      box-shadow: 0 14px 32px rgba(251, 113, 133, 0.14);
     }
-    .spotlight-card > * {
-      position: relative;
-      z-index: 3;
+    .spot-card.selected {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF1F2 100%);
+      box-shadow: 0 12px 30px rgba(251, 113, 133, 0.22);
     }
+    .selected-ribbon {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      display: none;
+    }
+    .spot-card.selected .selected-ribbon { display: inline-block; }
 
-    /* 6. Focus Dim Siblings (聚焦淡化其他) */
-    .focus-grid:hover .focus-card:not(:hover) {
-      opacity: 0.76;
-      filter: blur(0.6px) saturate(0.8);
-      transform: scale(0.975);
+    /* LOGO 容器（官方圖檔優先 + 品牌色備援徽章） */
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
-    .focus-grid .focus-card {
-      transition: transform 0.4s cubic-bezier(.22, 1, .36, 1), opacity 0.4s ease, filter 0.4s ease, box-shadow 0.4s ease, border-color 0.3s ease;
+    .logo-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1.5px solid #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+      padding: 4px;
     }
-    .focus-grid .focus-card:hover {
-      transform: translateY(-4px) scale(1.02);
-      z-index: 10;
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
+    .logo-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.78rem;
+      text-align: center;
+      line-height: 1.15;
+      padding: 4px;
+      color: #FFFFFF;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #1E293B;
+      line-height: 1.3;
+    }
+    .card-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .pill-mini {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--pastel-blue);
+      color: #0369A1;
+    }
+    .pill-mini.pink { background: var(--pastel-pink); color: #BE185D; }
+    .pill-mini.yellow { background: var(--pastel-yellow); color: #B45309; }
+    .pill-mini.mint { background: var(--pastel-mint); color: #15803D; }
 
-    /* 7. Jelly Button (果凍彈跳按鈕) */
-    .jelly-btn.is-jelly {
-      animation: jellyBounce 0.68s ease both;
+    .card-body {
+      font-size: 0.87rem;
+      color: #475569;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
-    @keyframes jellyBounce {
+    .pro-con-box {
+      background: #F8FAFC;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      border: 1px solid #E2E8F0;
+    }
+    .video-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .video-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0369A1;
+      background: #E0F2FE;
+      padding: 5px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .video-btn:hover { background: #BAE6FD; transform: translateY(-1px); }
+
+    /* ===== PDF 效果 7：果凍彈跳按鈕 (Jelly Button) ===== */
+    .vote-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--pastel-pink);
+      color: var(--accent-dark);
+      transition: background 0.25s, color 0.25s;
+    }
+    .vote-btn:hover { background: #FBCFE8; }
+    .spot-card.selected .vote-btn {
+      background: linear-gradient(135deg, #FB7185, #F43F5E);
+      color: #FFFFFF;
+    }
+    .jelly-anim {
+      animation: jelly 0.65s cubic-bezier(.25,.46,.45,.94);
+    }
+    @keyframes jelly {
       0% { transform: scale(1, 1); }
-      20% { transform: scale(1.18, 0.82); }
-      40% { transform: scale(0.85, 1.15); }
-      60% { transform: scale(1.08, 0.92); }
-      80% { transform: scale(0.97, 1.03); }
+      25% { transform: scale(1.12, 0.88); }
+      45% { transform: scale(0.92, 1.08); }
+      65% { transform: scale(1.04, 0.96); }
+      85% { transform: scale(0.98, 1.02); }
       100% { transform: scale(1, 1); }
     }
 
-    /* 8. Click Confetti Pop (點擊噴出小物) */
-    .confetti-particle {
+    /* ===== 底部送出列 ===== */
+    .submit-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(94vw, 860px);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      border: 2px solid rgba(251, 113, 133, 0.35);
+      border-radius: 999px;
+      padding: 10px 14px 10px 20px;
+      box-shadow: 0 14px 40px rgba(251, 113, 133, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 90;
+      flex-wrap: wrap;
+    }
+    .name-input {
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      width: 170px;
+    }
+    .name-input:focus { border-color: var(--accent); }
+    .submit-progress-text {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .primary-btn {
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FB7185, #E11D48);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      padding: 10px 22px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.28);
+      white-space: nowrap;
+    }
+    .primary-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* ===== PDF 效果 8：點擊噴出小物 (Click Confetti Pop) ===== */
+    .confetti-item {
       position: fixed;
       pointer-events: none;
       z-index: 9999;
-      font-size: 16px;
-      will-change: transform, opacity;
-      transition: transform 0.75s cubic-bezier(.16, .84, .44, 1), opacity 0.75s ease;
+      font-size: 1.2rem;
+      animation: confettiFly 0.9s cubic-bezier(.16,1,.3,1) forwards;
     }
-    .confetti-ring {
-      position: fixed;
-      pointer-events: none;
-      z-index: 9998;
-      width: 24px;
-      height: 24px;
-      border-radius: 9999px;
-      border: 2px solid #FB7185;
-      transform: translate(-50%, -50%) scale(0.2);
-      opacity: 0.9;
-      transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+    @keyframes confettiFly {
+      0% { transform: translate(0, 0) scale(0.3) rotate(0deg); opacity: 1; }
+      70% { opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--rot)); opacity: 0; }
     }
 
-    /* 9. Toast Stack (通知堆疊) */
-    .toast-wrapper {
+    /* ===== PDF 效果 9：通知堆疊 (Toast Stack) ===== */
+    .toast-stack {
+      position: fixed;
+      right: 18px;
+      bottom: 92px;
+      z-index: 950;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast-msg {
+      background: #FFFFFF;
+      border: 1.5px solid #FBCFE8;
+      border-radius: 16px;
+      padding: 10px 16px;
+      box-shadow: 0 10px 24px rgba(15,23,42,0.12);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1E293B;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: toastIn 0.35s cubic-bezier(.3,1.4,.5,1);
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ===== Modal 彈窗 ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 26px;
+      width: min(96vw, 760px);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(15,23,42,0.22);
+      animation: modalPop 0.35s cubic-bezier(.3,1.4,.5,1);
+    }
+    .modal-card.small { width: min(94vw, 440px); }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.9) translateY(16px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .close-btn {
+      border: none;
+      background: #F1F5F9;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .summary-box {
+      background: var(--bg);
+      border: 1px dashed var(--accent);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 0.92rem;
+      white-space: pre-line;
+      margin: 12px 0 18px;
+    }
+
+    /* ===== PDF 效果 10：錯誤震動提示 (Shake on Error) ===== */
+    .shake {
+      animation: shakeErr 0.45s cubic-bezier(.36,.07,.19,.97) both;
+      border-color: #EF4444 !important;
+    }
+    @keyframes shakeErr {
+      10%, 90% { transform: translateX(-3px); }
+      20%, 80% { transform: translateX(5px); }
+      30%, 50%, 70% { transform: translateX(-7px); }
+      40%, 60% { transform: translateX(7px); }
+    }
+
+    /* ===== 後台統計卡片與長條圖成長 ===== */
+    .stat-grid {
       display: grid;
-      grid-template-rows: 1fr;
-      transition: grid-template-rows 0.35s ease, opacity 0.35s ease, transform 0.35s ease;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 16px 0 22px;
     }
-    .toast-wrapper.out {
-      grid-template-rows: 0fr;
-      opacity: 0;
-      transform: translateX(120%);
+    .stat-card {
+      background: linear-gradient(145deg, #FFF1F2, #FFFFFF);
+      border: 1px solid #FECDD3;
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
     }
-    .toast-inner {
+    .stat-num {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--accent-dark);
+      font-variant-numeric: tabular-nums;
+    }
+    .chart-group { margin-bottom: 20px; }
+    .chart-group h4 { margin-bottom: 8px; font-size: 0.98rem; color: #1E293B; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 160px 1fr 48px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 7px;
+      font-size: 0.84rem;
+    }
+    .bar-track {
+      height: 12px;
+      background: #F1F5F9;
+      border-radius: 999px;
       overflow: hidden;
     }
-    .toast-pop {
-      animation: toastSlideIn 0.38s cubic-bezier(.22, 1.35, .36, 1) forwards;
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #FB7185, #38BDF8);
+      border-radius: 999px;
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 0.7s cubic-bezier(.3,1.3,.5,1);
     }
-    @keyframes toastSlideIn {
-      from { transform: translateY(20px) scale(0.92); opacity: 0; }
-      to { transform: translateY(0) scale(1); opacity: 1; }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #E2E8F0;
+      text-align: left;
+      white-space: nowrap;
     }
+    th { background: #F8FAFC; font-weight: 800; color: #475569; }
 
-    /* 10. Shake on Error & Bar Chart Grow */
-    .shake {
-      animation: shake 0.42s cubic-bezier(.36, .07, .19, .97) both;
+    @media (max-width: 640px) {
+      .submit-bar { border-radius: 22px; justify-content: center; }
+      .name-input { width: 100%; }
+      .bar-row { grid-template-columns: 120px 1fr 38px; }
     }
-    @keyframes shake {
-      10%, 90% { transform: translate3d(-2px, 0, 0); }
-      20%, 80% { transform: translate3d(4px, 0, 0); }
-      30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
-      40%, 60% { transform: translate3d(6px, 0, 0); }
-    }
-    .bar-grow {
-      transform-origin: bottom center;
-      transform: scaleY(0);
-      animation: barGrowAnim 0.7s cubic-bezier(.34, 1.56, .64, 1) forwards;
-    }
-    @keyframes barGrowAnim {
-      from { transform: scaleY(0); }
-      to { transform: scaleY(1); }
-    }
-
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="text-slate-700 font-sans antialiased pb-36">
+<body>
 
-  <!-- 頂部導覽列：Sliding Nav Highlight (選單滑塊跟隨) -->
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-[#FFFBF7]/90 border-b border-rose-100">
-    <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-2 min-w-0 shrink">
-        <span class="inline-flex items-center justify-center w-9 h-9 rounded-2xl bg-pastelPink text-roseDeep text-lg shrink-0 shadow-sm">💌</span>
-        <div class="truncate">
-          <h1 class="text-sm sm:text-base font-black text-slate-800 truncate">敬愛的小惠 行程投票</h1>
-          <p class="text-[11px] text-rose-500 font-medium truncate">想念是惠呼吸的痛 ✈️💖</p>
-        </div>
-      </a>
-
-      <!-- Sliding Nav Capsule -->
-      <nav id="slidingNav" class="sliding-nav overflow-x-auto no-scrollbar shrink-0" aria-label="主導覽列">
-        <span id="navHighlightPill" class="sliding-nav-pill"></span>
-        <button data-nav="secTransport" class="sliding-nav-btn px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-600 cursor-pointer whitespace-nowrap">交通</button>
-        <button data-nav="secLunch" class="sliding-nav-btn px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-600 cursor-pointer whitespace-nowrap">午餐</button>
-        <button data-nav="secAfternoon" class="sliding-nav-btn px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-600 cursor-pointer whitespace-nowrap">下午</button>
-        <button data-nav="secDinner" class="sliding-nav-btn px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-600 cursor-pointer whitespace-nowrap">晚餐</button>
-        <button data-nav="admin" id="btnOpenAdminNav" class="sliding-nav-btn px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-bold text-purple-700 cursor-pointer whitespace-nowrap">後台</button>
+  <!-- 頂部滑塊導覽列 -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="brand-mini">✈️💖 小惠桃園一日遊投票</div>
+      <nav class="sliding-nav" id="topNav">
+        <div class="nav-pill" id="navPill"></div>
+        <a href="#sec-transport" class="active">1. 交通</a>
+        <a href="#sec-lunch">2. 午餐</a>
+        <a href="#sec-afternoon">3. 下午</a>
+        <a href="#sec-dinner">4. 華泰晚餐</a>
+        <button type="button" id="openAdminBtn">🔐 後台管理</button>
       </nav>
     </div>
   </header>
 
-  <!-- ================= 前台投票主畫面 ================= -->
-  <main id="votingView" class="max-w-6xl mx-auto px-4 pt-6 sm:pt-10 space-y-12">
-
-    <!-- Hero 區塊與 Step Progress (步驟進度條) -->
-    <section id="top" class="fade-up in-view relative overflow-hidden rounded-[2rem] bg-white/90 border border-rose-100 p-6 sm:p-10 shadow-soft text-center">
-      <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-pastelYellow text-amber-800 text-xs font-bold mb-4">
-        ✨ 台北 ⇄ 桃園一日遊決策中心
-      </div>
-      <h2 class="text-2xl sm:text-4xl font-black text-slate-800 leading-tight tracking-tight">
-        敬愛的小惠<br class="sm:hidden" /> 你惠不惠再惠來 我們惠想你的
-      </h2>
-      <p class="mt-3 inline-block px-4 py-1 rounded-full bg-pastelPink text-roseDeep text-sm sm:text-base font-bold">
-        「想念是惠呼吸的痛 ✈️💖」
-      </p>
-
-      <!-- 步驟進度條 (Step Progress) -->
-      <div class="step-track mt-8 max-w-2xl mx-auto">
-        <div class="step-line-bg">
-          <div id="stepLineFill" class="step-line-fill"></div>
-        </div>
-        <div class="relative z-10 grid grid-cols-4 gap-2 text-center">
-          <a href="#secTransport" class="step-item on flex flex-col items-center gap-1.5 group" id="stepNode1">
-            <div class="step-dot w-9 h-9 rounded-full bg-white border-2 border-sky-300 text-sky-700 font-black text-sm flex items-center justify-center shadow-sm">
-              <span class="step-num">1</span><span class="step-check">✓</span>
-            </div>
-            <span class="text-[11px] sm:text-xs font-bold text-slate-700">1. 交通</span>
-          </a>
-          <a href="#secLunch" class="step-item flex flex-col items-center gap-1.5 group" id="stepNode2">
-            <div class="step-dot w-9 h-9 rounded-full bg-white border-2 border-pink-200 text-slate-400 font-black text-sm flex items-center justify-center shadow-sm">
-              <span class="step-num">2</span><span class="step-check">✓</span>
-            </div>
-            <span class="text-[11px] sm:text-xs font-bold text-slate-500">2. 午餐</span>
-          </a>
-          <a href="#secAfternoon" class="step-item flex flex-col items-center gap-1.5 group" id="stepNode3">
-            <div class="step-dot w-9 h-9 rounded-full bg-white border-2 border-purple-200 text-slate-400 font-black text-sm flex items-center justify-center shadow-sm">
-              <span class="step-num">3</span><span class="step-check">✓</span>
-            </div>
-            <span class="text-[11px] sm:text-xs font-bold text-slate-500">3. 下午</span>
-          </a>
-          <a href="#secDinner" class="step-item flex flex-col items-center gap-1.5 group" id="stepNode4">
-            <div class="step-dot w-9 h-9 rounded-full bg-white border-2 border-amber-200 text-slate-400 font-black text-sm flex items-center justify-center shadow-sm">
-              <span class="step-num">4</span><span class="step-check">✓</span>
-            </div>
-            <span class="text-[11px] sm:text-xs font-bold text-slate-500">4. 晚餐</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- 投票人姓名輸入 -->
-      <div class="mt-8 max-w-md mx-auto">
-        <label for="voterName" class="block text-sm font-bold text-slate-700 mb-2">
-          ✍️ 你的暱稱（送出投票必填）
-        </label>
-        <input
-          id="voterName"
-          type="text"
-          placeholder="例如：小惠、阿明、惠粉一號..."
-          class="w-full px-5 py-3.5 rounded-2xl bg-[#FFFBF7] border-2 border-rose-200 focus:border-coral focus:ring-4 focus:ring-rose-100 outline-none text-center font-bold text-slate-800 placeholder:text-slate-400 transition"
-        />
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero fade-up">
+      <div class="hero-badge">🎀 台北出發 ➔ 桃園青埔一日遊決策中心</div>
+      <h1>敬愛的小惠 你惠不惠再惠來 我們惠想你的</h1>
+      <p class="hero-slogan">「想念是惠呼吸的痛」</p>
+      <div class="hero-meta">
+        <span>🚄 早上：台北出發去桃園</span>
+        <span>🍽️ 中午：人氣餐酒館／牛排（7選1）</span>
+        <span>🐠 下午：Xpark 或 新光影城（2選1）</span>
+        <span>🛍️ 晚上：華泰名品城聚餐（24選1）</span>
       </div>
     </section>
 
-    <!-- Step 1: 交通方式 -->
-    <section id="secTransport" class="fade-up space-y-4 scroll-mt-24">
-      <div class="flex items-center gap-3">
-        <span class="px-3.5 py-1 rounded-full bg-sky-100 text-sky-800 font-black text-xs">STEP 1</span>
-        <h3 class="text-xl sm:text-2xl font-black text-slate-800">交通方式投票（台北 → 桃園，選 1）</h3>
+    <!-- 步驟進度條 -->
+    <div class="step-progress-wrap fade-up">
+      <div class="step-progress">
+        <div class="step-line-bg"></div>
+        <div class="step-line-fill" id="stepLineFill"></div>
+        <div class="step-item on" data-step="0" onclick="document.getElementById('sec-transport').scrollIntoView()">
+          <div class="step-dot" id="dot-0">1</div>
+          <div class="step-label">交通方式</div>
+        </div>
+        <div class="step-item" data-step="1" onclick="document.getElementById('sec-lunch').scrollIntoView()">
+          <div class="step-dot" id="dot-1">2</div>
+          <div class="step-label">午餐 7選1</div>
+        </div>
+        <div class="step-item" data-step="2" onclick="document.getElementById('sec-afternoon').scrollIntoView()">
+          <div class="step-dot" id="dot-2">3</div>
+          <div class="step-label">下午景點</div>
+        </div>
+        <div class="step-item" data-step="3" onclick="document.getElementById('sec-dinner').scrollIntoView()">
+          <div class="step-dot" id="dot-3">4</div>
+          <div class="step-label">華泰晚餐</div>
+        </div>
       </div>
-      <div id="transportGrid" class="spotlight-grid focus-grid grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+    </div>
+
+    <!-- Step 1: 交通 -->
+    <section id="sec-transport" class="vote-section fade-up">
+      <div class="section-head">
+        <div>
+          <h2>🚄 步驟 1：早上交通方式 <span class="section-tag">必選 1 項</span></h2>
+          <p class="section-desc">台北出發前往桃園，列出高鐵與台鐵的通車時間、票價參考與優缺點比較。</p>
+        </div>
+      </div>
+      <div class="card-grid two-col" id="transportGrid"></div>
     </section>
 
-    <!-- Step 2: 午餐候選名單 -->
-    <section id="secLunch" class="fade-up space-y-4 scroll-mt-24">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <span class="px-3.5 py-1 rounded-full bg-pink-100 text-rose-700 font-black text-xs">STEP 2</span>
-          <h3 class="text-xl sm:text-2xl font-black text-slate-800">午餐候選名單（7 選 1）</h3>
-        </div>
-        <!-- 區域篩選：Segmented Control (分段控制器) -->
-        <div class="overflow-x-auto no-scrollbar pb-1">
-          <div id="lunchSegControl" class="seg-control">
-            <span id="lunchSegSlider" class="seg-slider bg-gradient-to-r from-coral to-roseDeep shadow-sm"></span>
-            <button data-filter="全部" class="seg-btn lunch-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-white cursor-pointer">全部 (7)</button>
-            <button data-filter="青埔高鐵特區" class="seg-btn lunch-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-slate-600 cursor-pointer">青埔高鐵特區 (4)</button>
-            <button data-filter="桃園市區＆藝文特區" class="seg-btn lunch-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-slate-600 cursor-pointer">桃園市區＆藝文特區 (3)</button>
-          </div>
+    <!-- Step 2: 午餐 -->
+    <section id="sec-lunch" class="vote-section fade-up">
+      <div class="section-head">
+        <div>
+          <h2>🍽️ 步驟 2：午餐餐廳投票（7 選 1） <span class="section-tag">含實拍短影音</span></h2>
+          <p class="section-desc">涵蓋青埔高鐵特區（4 家）與桃園市區＆藝文特區（3 家），點影片按鈕即可看探店開箱。</p>
         </div>
       </div>
-      <div id="lunchGrid" class="spotlight-grid focus-grid grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      <div class="segmented-wrap">
+        <div class="segmented" id="lunchSeg">
+          <div class="seg-slider"></div>
+          <button type="button" class="active" data-filter="全部">全部 (7)</button>
+          <button type="button" data-filter="青埔高鐵特區">青埔高鐵特區 (4)</button>
+          <button type="button" data-filter="桃園市區＆藝文特區">桃園市區＆藝文 (3)</button>
+        </div>
+      </div>
+      <div class="card-grid" id="lunchGrid"></div>
     </section>
 
     <!-- Step 3: 下午行程 -->
-    <section id="secAfternoon" class="fade-up space-y-4 scroll-mt-24">
-      <div class="flex items-center gap-3">
-        <span class="px-3.5 py-1 rounded-full bg-purple-100 text-purple-800 font-black text-xs">STEP 3</span>
-        <h3 class="text-xl sm:text-2xl font-black text-slate-800">下午行程投票（選 1）</h3>
+    <section id="sec-afternoon" class="vote-section fade-up">
+      <div class="section-head">
+        <div>
+          <h2>🐠 步驟 3：下午行程投票（2 選 1） <span class="section-tag">含優缺點與介紹片</span></h2>
+          <p class="section-desc">吃完午餐後想去夢幻水族館拍照，還是進新光影城吹冷氣看電影放鬆？</p>
+        </div>
       </div>
-      <div id="afternoonGrid" class="spotlight-grid focus-grid grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+      <div class="card-grid two-col" id="afternoonGrid"></div>
     </section>
 
-    <!-- Step 4: 華泰名品城 晚餐投票 -->
-    <section id="secDinner" class="fade-up space-y-4 scroll-mt-24">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <span class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 font-black text-xs">STEP 4</span>
-          <h3 class="text-xl sm:text-2xl font-black text-slate-800">華泰名品城晚餐（全部皆為華泰店，24 選 1）</h3>
-        </div>
-        <!-- 搜尋框 -->
-        <div class="relative w-full lg:w-72">
-          <input
-            id="dinnerSearch"
-            type="text"
-            placeholder="🔍 搜尋餐廳名稱或關鍵字..."
-            class="w-full pl-4 pr-9 py-2 rounded-full bg-white border border-amber-200 focus:border-coral focus:ring-2 focus:ring-rose-100 outline-none text-sm font-medium"
-          />
-          <button id="clearSearch" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm cursor-pointer">✕</button>
+    <!-- Step 4: 華泰名品城晚餐 -->
+    <section id="sec-dinner" class="vote-section fade-up">
+      <div class="section-head">
+        <div>
+          <h2>🛍️ 步驟 4：華泰名品城晚餐投票（24 選 1） <span class="section-tag">全部皆為華泰店</span></h2>
+          <p class="section-desc">逛完華泰名品城直接在園區內吃晚餐！支援關鍵字搜尋與菜系篩選。</p>
         </div>
       </div>
-
-      <!-- 菜系篩選：Segmented Control (分段控制器) -->
-      <div class="overflow-x-auto no-scrollbar pb-1">
-        <div id="dinnerSegControl" class="seg-control">
-          <span id="dinnerSegSlider" class="seg-slider bg-gradient-to-r from-amber-400 to-amber-500 shadow-sm"></span>
-          <div id="dinnerFilters" class="flex items-center"></div>
+      <div class="segmented-wrap">
+        <div class="segmented" id="dinnerSeg">
+          <div class="seg-slider"></div>
+          <button type="button" class="active" data-filter="全部">全部</button>
+          <button type="button" data-filter="日式">日式</button>
+          <button type="button" data-filter="美式/義式">美式/義式</button>
+          <button type="button" data-filter="泰式/韓式">泰式/韓式</button>
+          <button type="button" data-filter="中式/港式/台式">中式/港式/台式</button>
+          <button type="button" data-filter="鍋物/燒肉/鐵板">鍋物/燒肉/鐵板</button>
+          <button type="button" data-filter="輕食/咖啡">輕食/咖啡</button>
         </div>
+        <input type="search" class="search-input" id="dinnerSearch" placeholder="🔍 搜尋華泰餐廳名稱…" />
       </div>
-
-      <!-- 晚餐卡片清單 -->
-      <div id="dinnerGrid" class="spotlight-grid focus-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      <div id="dinnerEmpty" class="hidden text-center py-12 bg-white/70 rounded-3xl border border-dashed border-rose-200">
-        <div class="text-3xl mb-2">🥺</div>
-        <p class="font-bold text-slate-600">找不到符合條件的餐廳，試試其他關鍵字吧！</p>
-      </div>
+      <div class="card-grid dinner-grid" id="dinnerGrid"></div>
     </section>
   </main>
 
-  <!-- 底部浮動摘要列 -->
-  <div id="floatingBar" class="fixed bottom-0 inset-x-0 z-30 p-3 sm:p-4 pointer-events-none">
-    <div class="max-w-5xl mx-auto pointer-events-auto bg-white/95 backdrop-blur-md border-2 border-rose-200 rounded-3xl shadow-soft px-4 py-3 sm:px-6 sm:py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="w-full sm:w-auto grid grid-cols-2 sm:flex sm:items-center gap-x-4 gap-y-1 text-xs">
-        <div class="truncate"><span class="text-slate-400 font-bold">交通：</span><span id="sumTransport" class="font-bold text-sky-700">未選</span></div>
-        <div class="truncate"><span class="text-slate-400 font-bold">午餐：</span><span id="sumLunch" class="font-bold text-rose-600">未選</span></div>
-        <div class="truncate"><span class="text-slate-400 font-bold">下午：</span><span id="sumAfternoon" class="font-bold text-purple-700">未選</span></div>
-        <div class="truncate"><span class="text-slate-400 font-bold">晚餐：</span><span id="sumDinner" class="font-bold text-amber-700">未選</span></div>
+  <!-- 懸浮送出列 -->
+  <div class="submit-bar">
+    <input type="text" id="voterName" class="name-input" placeholder="你的名字（例：小惠）" />
+    <div class="submit-progress-text" id="progressSummary">已完成 0 / 4 項選擇</div>
+    <button type="button" class="primary-btn" id="submitBtn">送出我的投票！</button>
+  </div>
+
+  <!-- 通知堆疊 -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <!-- 投票成功摘要 Modal -->
+  <div class="modal-backdrop" id="summaryModal">
+    <div class="modal-card small">
+      <div class="modal-head">
+        <h3>🎉 投票送出成功！</h3>
+        <button type="button" class="close-btn" onclick="closeModal('summaryModal')">✕</button>
       </div>
-      <button id="btnSubmitVote" class="jelly-btn w-full sm:w-auto shrink-0 px-7 py-3 rounded-2xl bg-gradient-to-r from-coral to-roseDeep hover:from-rose-400 hover:to-rose-600 text-white font-black text-sm sm:text-base shadow-md transition cursor-pointer">
-        送出我的投票！ 🎉
-      </button>
+      <p id="syncHint" style="font-size:0.86rem; color:#15803D; font-weight:700;"></p>
+      <div class="summary-box" id="summaryText"></div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="primary-btn" style="flex:1;" id="copySummaryBtn">📋 複製結果貼到群組</button>
+        <button type="button" class="vote-btn" style="width:auto; padding:10px 18px;" onclick="closeModal('summaryModal')">完成</button>
+      </div>
     </div>
   </div>
 
-  <!-- ================= 管理者後台畫面 ================= -->
-  <main id="adminView" class="hidden max-w-6xl mx-auto px-4 pt-6 sm:pt-10 pb-20 space-y-8">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/90 p-6 rounded-[2rem] border border-purple-200 shadow-card">
-      <div>
-        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-pastelLavender text-purple-800 text-xs font-bold mb-2">👑 管理者專屬後台</span>
-        <h2 class="text-2xl font-black text-slate-800">即時投票統計儀表板</h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1">敬愛的小惠 你惠不惠再惠來 我們惠想你的</p>
+  <!-- 後台密碼 Modal -->
+  <div class="modal-backdrop" id="adminLoginModal">
+    <div class="modal-card small">
+      <div class="modal-head">
+        <h3>🔐 管理員後台登入</h3>
+        <button type="button" class="close-btn" onclick="closeModal('adminLoginModal')">✕</button>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="btnExportCsv" class="jelly-btn px-4 py-2.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold text-xs sm:text-sm transition cursor-pointer">
-          📥 匯出 CSV 報表
-        </button>
-        <button id="btnClearData" class="jelly-btn px-4 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xs sm:text-sm transition cursor-pointer">
-          🗑️ 清空紀錄
-        </button>
-        <button id="btnBackToVote" class="jelly-btn px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm transition cursor-pointer">
-          ← 返回投票前台
-        </button>
-        <button id="btnLogout" class="jelly-btn px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer">
-          登出
-        </button>
-      </div>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">請輸入專屬密碼以檢視所有人的即時投票結果。</p>
+      <input type="password" id="adminPwdInput" class="search-input" style="width:100%; margin-bottom:8px;" placeholder="輸入密碼" />
+      <p id="adminPwdError" style="font-size:0.82rem; color:#E11D48; min-height:20px; margin-bottom:8px;"></p>
+      <button type="button" class="primary-btn" style="width:100%;" id="adminUnlockBtn">解鎖後台</button>
     </div>
+  </div>
 
-    <!-- Stat Cards (數據儀表卡片：數字累加動畫) -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-white rounded-3xl p-5 border border-rose-100 shadow-card">
-        <div class="text-xs font-bold text-slate-400">總投票人數</div>
-        <div id="kpiTotal" class="text-3xl font-black text-roseDeep mt-1 tabular-nums">0</div>
+  <!-- 後台儀表板 Modal -->
+  <div class="modal-backdrop" id="adminPanelModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3>📊 投票結果後台儀表板</h3>
+          <div id="cloudStatusBadge" style="font-size:0.8rem; font-weight:700; margin-top:4px; color:#64748B;">讀取中…</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button type="button" class="video-btn" style="border:none; cursor:pointer;" id="refreshAdminBtn">🔄 重新整理</button>
+          <button type="button" class="video-btn" style="border:none; cursor:pointer; background:#FCE7F3; color:#BE185D;" id="exportCsvBtn">⬇️ 匯出 CSV</button>
+          <button type="button" class="close-btn" onclick="closeModal('adminPanelModal')">✕</button>
+        </div>
       </div>
-      <div class="bg-white rounded-3xl p-5 border border-sky-100 shadow-card">
-        <div class="text-xs font-bold text-slate-400">交通領先選項</div>
-        <div id="kpiTransport" class="text-lg font-black text-sky-700 mt-2 truncate">尚無資料</div>
-      </div>
-      <div class="bg-white rounded-3xl p-5 border border-pink-100 shadow-card">
-        <div class="text-xs font-bold text-slate-400">目前最高票午餐</div>
-        <div id="kpiLunch" class="text-lg font-black text-rose-600 mt-2 truncate">尚無資料</div>
-      </div>
-      <div class="bg-white rounded-3xl p-5 border border-amber-100 shadow-card">
-        <div class="text-xs font-bold text-slate-400">目前最高票晚餐</div>
-        <div id="kpiDinner" class="text-lg font-black text-amber-700 mt-2 truncate">尚無資料</div>
-      </div>
-    </div>
 
-    <!-- Bar Chart Grow (垂直長條圖成長動畫) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="bg-white rounded-3xl p-6 border border-sky-100 shadow-card">
-        <h3 class="font-black text-slate-800 mb-4 flex items-center gap-2">🚄 交通方式統計</h3>
-        <div id="chartTransport" class="flex items-end gap-4 h-44 pt-4 px-2"></div>
-      </div>
-      <div class="bg-white rounded-3xl p-6 border border-purple-100 shadow-card">
-        <h3 class="font-black text-slate-800 mb-4 flex items-center gap-2">🐠 下午行程統計</h3>
-        <div id="chartAfternoon" class="flex items-end gap-4 h-44 pt-4 px-2"></div>
-      </div>
-      <div class="bg-white rounded-3xl p-6 border border-pink-100 shadow-card">
-        <h3 class="font-black text-slate-800 mb-4 flex items-center gap-2">🍽️ 午餐餐廳排行</h3>
-        <div id="chartLunch" class="space-y-3"></div>
-      </div>
-      <div class="bg-white rounded-3xl p-6 border border-amber-100 shadow-card">
-        <h3 class="font-black text-slate-800 mb-4 flex items-center gap-2">🛍️ 華泰晚餐排行</h3>
-        <div id="chartDinner" class="space-y-3 max-h-96 overflow-y-auto pr-1"></div>
-      </div>
-    </div>
+      <div class="stat-grid" id="adminStats"></div>
+      <div id="adminCharts"></div>
 
-    <!-- 詳細投票紀錄表 -->
-    <div class="bg-white rounded-3xl p-6 border border-slate-100 shadow-card overflow-hidden">
-      <h3 class="font-black text-slate-800 mb-4">📝 投票人明細紀錄</h3>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-sm">
+      <h4 style="margin-top:20px; font-size:0.98rem;">📝 詳細投票明細</h4>
+      <div class="table-wrap">
+        <table>
           <thead>
-            <tr class="border-b-2 border-rose-100 text-slate-500 text-xs">
-              <th class="py-3 px-3 whitespace-nowrap">姓名</th>
-              <th class="py-3 px-3 whitespace-nowrap">投票時間</th>
-              <th class="py-3 px-3 whitespace-nowrap">交通</th>
-              <th class="py-3 px-3 whitespace-nowrap">午餐</th>
-              <th class="py-3 px-3 whitespace-nowrap">下午</th>
-              <th class="py-3 px-3 whitespace-nowrap">華泰晚餐</th>
+            <tr>
+              <th>時間</th>
+              <th>投票人</th>
+              <th>交通方式</th>
+              <th>午餐</th>
+              <th>下午行程</th>
+              <th>華泰晚餐</th>
             </tr>
           </thead>
-          <tbody id="voterTableBody" class="divide-y divide-slate-100"></tbody>
+          <tbody id="adminTableBody"></tbody>
         </table>
       </div>
     </div>
-  </main>
-
-  <!-- ================= 密碼驗證 Modal (含錯誤震動提示) ================= -->
-  <div id="passwordModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
-    <div id="passwordCard" class="w-full max-w-sm bg-white rounded-[2rem] p-6 sm:p-8 shadow-2xl border-2 border-purple-100 text-center space-y-5">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-pastelLavender flex items-center justify-center text-2xl">🔐</div>
-      <div>
-        <h3 class="text-xl font-black text-slate-800">進入管理者後台</h3>
-        <p class="text-xs text-slate-500 mt-1">請輸入專屬密碼以查看統計結果</p>
-      </div>
-      <input
-        id="adminPasswordInput"
-        type="password"
-        inputmode="numeric"
-        placeholder="輸入密碼..."
-        class="w-full px-4 py-3 rounded-2xl bg-[#FFFBF7] border-2 border-purple-200 focus:border-purple-400 outline-none text-center font-black tracking-widest text-lg transition"
-      />
-      <p id="passwordError" class="hidden text-xs font-bold text-roseDeep">密碼不正確喔，請再試一次！</p>
-      <div class="flex gap-2">
-        <button id="btnCancelPassword" class="jelly-btn flex-1 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer">取消</button>
-        <button id="btnConfirmPassword" class="jelly-btn flex-1 py-3 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm shadow-sm cursor-pointer">解鎖後台</button>
-      </div>
-    </div>
   </div>
-
-  <!-- ================= 投票成功 Modal ================= -->
-  <div id="successModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-white rounded-[2rem] p-6 sm:p-8 shadow-2xl border-2 border-rose-200 text-center space-y-4">
-      <div class="w-16 h-16 mx-auto rounded-full bg-pastelPink flex items-center justify-center text-3xl animate-bounce">🎉</div>
-      <h3 class="text-2xl font-black text-slate-800">投票完成！我們惠想你的</h3>
-      <div id="successSummary" class="text-left bg-[#FFFBF7] rounded-2xl p-4 border border-rose-100 text-sm space-y-1.5 text-slate-700"></div>
-      <div class="flex flex-col gap-2 pt-2">
-        <button id="btnCopyResult" class="jelly-btn w-full py-3 rounded-2xl bg-gradient-to-r from-coral to-roseDeep text-white font-black text-sm shadow-md cursor-pointer">
-          複製投票結果貼到群組 📋
-        </button>
-        <button id="btnCloseSuccess" class="jelly-btn w-full py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer">
-          返回頁面
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= 通用確認 Modal ================= -->
-  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-white rounded-[2rem] p-6 shadow-2xl border border-rose-100 text-center space-y-4">
-      <div class="text-3xl">⚠️</div>
-      <h3 class="text-lg font-black text-slate-800">確定要清空所有投票紀錄嗎？</h3>
-      <p class="text-xs text-slate-500">清空後資料將無法復原，建議先匯出 CSV 報表備份。</p>
-      <div class="flex gap-2 pt-1">
-        <button id="btnCancelClear" class="jelly-btn flex-1 py-2.5 rounded-xl bg-slate-100 font-bold text-sm text-slate-700 cursor-pointer">取消</button>
-        <button id="btnConfirmClear" class="jelly-btn flex-1 py-2.5 rounded-xl bg-roseDeep text-white font-bold text-sm cursor-pointer">確定清空</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 9. Toast Stack (右下角通知堆疊，最多同時顯示 3 則) -->
-  <div id="toastStack" class="fixed bottom-24 right-4 z-[70] flex flex-col gap-2 w-72 max-w-[calc(100vw-2rem)] pointer-events-none"></div>
 
   <script>
-    // ================= 資料庫 =================
-    const STORAGE_KEY = 'xiaohui_trip_votes_v2';
-    const ADMIN_PASS = '990414';
+    // =========================================================================
+    // Google Apps Script 雲端資料庫 API 網址
+    // =========================================================================
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbxlcApBcU4ZU3o6ah0rM_q4Q2Ky-8wSjZFc_MqySLIFSIGeoz470kS0UxLpt2P3QXPS/exec";
+    const ADMIN_PASSWORD = "990414";
 
-    const transportOptions = [
+    // =========================================================================
+    // 資料定義
+    // =========================================================================
+    const transportData = [
       {
-        id: 'hsr',
-        icon: '🚄',
-        title: '台灣高鐵（台北 → 桃園青埔）',
-        shortTitle: '高鐵',
-        time: '約 19–22 分鐘',
-        price: '標準 $160 ／ 自由座 $155',
-        pros: '最快最穩，出站即青埔特區（華泰／Xpark／新光影城）免轉車。',
-        cons: '票價較高，若午餐在桃園市區需轉車。'
+        id: "高鐵（台北 → 桃園青埔）",
+        badge: "🚄 高鐵",
+        color: "#F97316",
+        title: "台灣高鐵（台北站 → 桃園青埔站）",
+        time: "約 19～22 分鐘",
+        price: "標準全票 NT$160／自由座 NT$155／商務 NT$440",
+        pros: "速度最快、班次穩定準點；出站直接就是青埔高鐵特區（鄰近華泰名品城、Xpark、新光影城），不用再轉車。",
+        cons: "票價相對較高；若午餐選在「桃園市區＆藝文特區」，需額外搭車或計程車前往。"
       },
       {
-        id: 'tra',
-        icon: '🚆',
-        title: '台鐵火車（台北 → 桃園）',
-        shortTitle: '台鐵',
-        time: '自強約 24 分鐘 ／ 區間約 40–45 分鐘',
-        price: '自強 $99 ／ 區間 $63',
-        pros: '省錢親民，近桃園市區餐廳。',
-        cons: '尖峰易誤點，下午去青埔需轉乘機捷／公車。'
+        id: "台鐵（台北 → 桃園）",
+        badge: "🚆 台鐵",
+        color: "#0284C7",
+        title: "台鐵火車（台北站 → 桃園站）",
+        time: "自強號最快約 24 分鐘／區間車約 40～45 分鐘",
+        price: "自強號 NT$99／莒光號 NT$76／區間車 NT$63",
+        pros: "票價親民省錢、班次密集好聊天；若午餐選「桃園市區＆藝文特區」，距離桃園車站較近。",
+        cons: "尖峰時段較易誤點或沒座位；下午要去 Xpark、新光影城與華泰名品城時，需從桃園市區再轉乘至青埔。"
       }
     ];
 
-    const afternoonOptions = [
+    const lunchData = [
       {
-        id: 'xpark',
-        icon: '🐠',
-        title: 'Xpark 都會型水生公園',
-        feature: '水母區／企鵝奇遇／海底隧道，結合光影與五感體驗。',
-        pros: '室內冷氣／超好拍有記憶點。',
-        cons: '票價較高／假日人多。',
-        links: [
-          { label: '完整介紹', url: 'https://www.youtube.com/watch?v=O3vDkC5prnQ' },
-          { label: '實拍開箱', url: 'https://www.youtube.com/watch?v=t6v1W7_YZss' }
+        name: "300° STEAK 青埔店",
+        area: "青埔高鐵特區",
+        meta: "平價牛排・鐵板現煎",
+        highlight: "鐵板現煎原肉牛排，高 CP 值平價享受，附設飲料湯品自助吧，聚餐大口吃肉超滿足。",
+        must: "原肉牛排、自助吧",
+        logoUrl: "logos/午餐_01_300° STEAK 青埔店.jpg",
+        bg: "#B91C1C",
+        videos: [
+          { label: "YT Shorts 1", url: "https://www.youtube.com/shorts/FRNZvBClzy4" },
+          { label: "YT Shorts 2", url: "https://www.youtube.com/shorts/CcXu37tOZXA" }
         ]
       },
       {
-        id: 'cinema',
-        icon: '🎬',
-        title: '桃園青埔新光影城',
-        feature: '杜比影廳／可躺床墊影廳／商場設施豐富。',
-        pros: '超放鬆／避暑不累。',
-        cons: '看電影不能聊天／少拍照點。',
-        links: [
-          { label: '奢華影廳攻略', url: 'https://www.youtube.com/watch?v=Yo43MigurJ4' },
-          { label: '杜比廳解析', url: 'https://www.youtube.com/watch?v=iQOquXxS7SI' }
+        name: "飲居 Behide Private",
+        area: "青埔高鐵特區",
+        meta: "4.4 (371) · $400–600",
+        highlight: "隱藏在青埔的森林系秘境餐酒館，戶外鏡面水池造景與度假風座位，低消每人 500 元，附設停車場。",
+        must: "奶油蛋黃雪牛義大利麵、燒烤豬肋排、生食級干貝串",
+        logoUrl: "logos/午餐_02_飲居 Behide Private.jpg",
+        bg: "#166534",
+        videos: [
+          { label: "YouTube 完整開箱", url: "https://www.youtube.com/watch?v=fo6zqek_5Zs" }
+        ]
+      },
+      {
+        name: "睦月餐酒 MoonYeast｜青埔店",
+        area: "青埔高鐵特區",
+        meta: "4.8 (754) · $400–1,200",
+        highlight: "Google 評價高達 4.8 星，二樓空間寬敞適合多人聚會聊天，完全不會有一般酒吧的吵雜感。",
+        must: "松露起司薯條、北海道干貝胭脂蝦燉飯、清炒白酒蛤蜊麵",
+        logoUrl: "logos/午餐_03_睦月餐酒 MoonYeast 青埔店.jpg",
+        bg: "#4338CA",
+        videos: [
+          { label: "愛絲翠愛美食", url: "https://www.youtube.com/watch?v=u9U7TO55CEs" },
+          { label: "Su3 食記", url: "https://www.youtube.com/watch?v=wPq90PYCiqM" },
+          { label: "電眼帥偉", url: "https://www.youtube.com/watch?v=qUT0470Y2LI" }
+        ]
+      },
+      {
+        name: "M3 Bistro 餐酒館",
+        area: "青埔高鐵特區",
+        meta: "4.6 (410) · $400–1,200",
+        highlight: "餐廳內裝挑高氣派，二樓有獨立包廂，週末常有 DJ 音樂演出，氣氛時髦又好聊。",
+        must: "海膽大蝦干貝燉飯、香煎鴨胸燻豬義大利麵、M3 特色炸雞",
+        logoUrl: "logos/午餐_04_M3 Bistro 餐酒館.jpg",
+        bg: "#334155",
+        videos: [
+          { label: "Tracy 美食分享", url: "https://www.youtube.com/watch?v=F7nfNyvGA9g" },
+          { label: "YT Shorts", url: "https://www.youtube.com/shorts/0FSOrf_zZMM" }
+        ]
+      },
+      {
+        name: "Moon island 沐嶋 桃園旗艦店",
+        area: "桃園市區＆藝文特區",
+        meta: "4.3 (794) · $400–600",
+        highlight: "位於龍山埤塘生態公園內，清水模水岸景觀搭配巨型月亮裝置，不收服務費且低消僅 350 元。",
+        must: "松露牛肝菌奶油燉飯、香辣金沙煙燻鴨胸燉飯、鹹蛋黃巴斯克蛋糕",
+        logoUrl: "logos/午餐_05_Moon island 沐嶋 桃園旗艦店.png",
+        bg: "#0F766E",
+        videos: [
+          { label: "YouTube 開箱", url: "https://www.youtube.com/watch?v=Yw1z1pwy4G4" },
+          { label: "IG 貼文", url: "https://www.instagram.com/p/DWtdhkLINM_/" }
+        ]
+      },
+      {
+        name: "Jellyfish Bistro & Bar 桃園水母餐酒館",
+        area: "桃園市區＆藝文特區",
+        meta: "4.8 (2.4K) · $400–600",
+        highlight: "整面會變色的夢幻水母牆與浮誇調酒「有喝有保庇」，聚會拍照話題性十足。",
+        must: "加勒比海墨魚卷義大利麵、雪花菲力牛松露燉飯、松露薯條",
+        logoUrl: "logos/午餐_06_Jellyfish Bistro 桃園水母餐酒館.jpg",
+        bg: "#2563EB",
+        videos: [
+          { label: "IG Reels", url: "https://www.instagram.com/reel/C8J7ROyBtWd/?igsh=MWdta2F1M3pxOTlxaw==" },
+          { label: "YouTube 探店", url: "https://www.youtube.com/watch?v=NQoKEHp1PLY" }
+        ]
+      },
+      {
+        name: "BOCCA 跳進嘴裡義式手作餐廳",
+        area: "桃園市區＆藝文特區",
+        meta: "4.6 (1.1K) · $400–600",
+        highlight: "環境時髦溫馨，若遇上慶生店家還會送上慶生照片相框與提拉米蘇，儀式感滿分。",
+        must: "燻鮭魚奶油烏魚子手工緞帶麵($450)、主廚限量自製千層麵",
+        logoUrl: "logos/午餐_07_BOCCA 跳進嘴裡義式手作餐廳.png",
+        bg: "#BE123C",
+        videos: [
+          { label: "冰嘎ICE", url: "https://www.youtube.com/watch?v=PjKIGKDOajc" },
+          { label: "Tracy 美食分享", url: "https://www.youtube.com/watch?v=5wQN22LN3Pc" },
+          { label: "YC吃喝玩樂", url: "https://www.youtube.com/watch?v=ZOEW7-3UTUk" }
         ]
       }
     ];
 
-    // 品牌徽章後備設計（當 logoUrl 為空或圖片載入失敗時自動顯示）
-    const brandLogos = {
-      l1: { bg: '#1E293B', fg: '#FDE047', line1: '300°', line2: 'STEAK', shape: 'rounded-2xl' },
-      l2: { bg: '#14532D', fg: '#ECFDF5', line1: '飲居', line2: 'Behide', shape: 'rounded-2xl' },
-      l3: { bg: '#312E81', fg: '#FEF3C7', line1: '睦月', line2: 'MoonYeast', shape: 'rounded-full' },
-      l4: { bg: '#0F172A', fg: '#38BDF8', line1: 'M3', line2: 'BISTRO', shape: 'rounded-2xl' },
-      l5: { bg: '#334155', fg: '#FEF9C3', line1: '沐嶋', line2: 'Moon Island', shape: 'rounded-full' },
-      l6: { bg: '#4C1D95', fg: '#67E8F9', line1: '水母', line2: 'Jellyfish', shape: 'rounded-2xl' },
-      l7: { bg: '#991B1B', fg: '#FEF2F2', line1: 'BOCCA', line2: '跳進嘴裡', shape: 'rounded-2xl' },
-      d1: { bg: '#003D82', fg: '#FFD100', line1: '21Plus', line2: '風味館', shape: 'rounded-full' },
-      d2: { bg: '#FDE047', fg: '#422006', line1: 'BABY', line2: 'DONKEY', shape: 'rounded-2xl' },
-      d3: { bg: '#FFFFFF', fg: '#0284C7', border: '#BAE6FD', line1: 'BIG PIER', line2: 'SEAFOOD', shape: 'rounded-2xl' },
-      d4: { bg: '#FFFFFF', fg: '#DC2626', border: '#FECACA', line1: '@g', line2: 'gonnaEAT', shape: 'rounded-full' },
-      d5: { bg: '#581C87', fg: '#FFFFFF', line1: 'nara', line2: 'thai cuisine', shape: 'rounded-2xl' },
-      d6: { bg: '#F8FAFC', fg: '#0F172A', border: '#CBD5E1', line1: 'PRESERVE', line2: 'FUTURE', shape: 'rounded-2xl' },
-      d7: { bg: '#14532D', fg: '#FEF3C7', line1: 'ROOTS', line2: 'CAFÉ', shape: 'rounded-full' },
-      d8: { bg: '#FFFBEB', fg: '#B45309', border: '#FDE68A', line1: 'Siam', line2: 'Siam', shape: 'rounded-full' },
-      d9: { bg: '#DC2626', fg: '#FFFFFF', line1: 'TGI', line2: 'FRIDAYS', shape: 'rounded-xl' },
-      d10: { bg: '#FFF7ED', fg: '#EA580C', border: '#FED7AA', line1: 'woosa', line2: '洋食鬆餅', shape: 'rounded-2xl' },
-      d11: { bg: '#FFFFFF', fg: '#15803D', border: '#BBF7D0', line1: 'YAYOI', line2: '彌生軒', shape: 'rounded-2xl' },
-      d12: { bg: '#1C1917', fg: '#F5F5F4', line1: '乾杯', line2: 'KANPAI', shape: 'rounded-2xl' },
-      d13: { bg: '#B91C1C', fg: '#FFFFFF', line1: '勝博殿', line2: 'さぼてん', shape: 'rounded-2xl' },
-      d14: { bg: '#0F172A', fg: '#F8FAFC', line1: '合點', line2: '壽司', shape: 'rounded-full' },
-      d15: { bg: '#991B1B', fg: '#FEF9C3', line1: '春水堂', line2: '人文茶館', shape: 'rounded-2xl' },
-      d16: { bg: '#EA580C', fg: '#FFFFFF', line1: '時時香', line2: 'RICE BAR', shape: 'rounded-2xl' },
-      d17: { bg: '#1E293B', fg: '#FFFFFF', line1: '涓豆腐', line2: 'DUBU', shape: 'rounded-2xl' },
-      d18: { bg: '#FFFFFF', fg: '#B91C1C', border: '#FECACA', line1: '紅花', line2: '鐵板燒', shape: 'rounded-2xl' },
-      d19: { bg: '#FEF3C7', fg: '#92400E', border: '#FDE68A', line1: '華漾', line2: 'DIM SUM', shape: 'rounded-2xl' },
-      d20: { bg: '#E2E8F0', fg: '#B91C1C', border: '#CBD5E1', line1: '貓將', line2: 'MEOW', shape: 'rounded-2xl' },
-      d21: { bg: '#BE123C', fg: '#FFFFFF', line1: '2F', line2: '貳樓', shape: 'rounded-2xl' },
-      d22: { bg: '#365314', fg: '#FEF08A', line1: '賴山嶼', line2: '麻辣燙', shape: 'rounded-2xl' },
-      d23: { bg: '#0C4A6E', fg: '#FFFFFF', line1: '一燈', line2: 'ITTO', shape: 'rounded-2xl' },
-      d24: { bg: '#18181B', fg: '#F4F4F5', line1: '黑毛屋', line2: 'KUROGEYA', shape: 'rounded-2xl' }
-    };
+    const afternoonData = [
+      {
+        id: "Xpark 都會型水生公園（水族館）",
+        badge: "🐠 Xpark",
+        color: "#0EA5E9",
+        title: "Xpark 都會型水生公園（水族館）",
+        feature: "日本橫濱八景島團隊打造，結合光影科技與五感體驗，必看癒見水母區、企鵝奇遇與海底玻璃隧道。",
+        pros: "室內吹冷氣不受天氣影響、超級好拍有記憶點、走逛動線順暢。",
+        cons: "門票費用較高、假日人潮通常較多，拍照可能需要稍微排隊。",
+        videos: [
+          { label: "最完整 Xpark 介紹", url: "https://www.youtube.com/watch?v=O3vDkC5prnQ" },
+          { label: "實拍開箱影片", url: "https://www.youtube.com/watch?v=t6v1W7_YZss" }
+        ]
+      },
+      {
+        id: "桃園青埔新光影城",
+        badge: "🎬 影城",
+        color: "#8B5CF6",
+        title: "桃園青埔新光影城",
+        feature: "擁有 Dolby Cinema 杜比影廳、超豪華可躺床墊影廳與 OSIM 按摩椅影廳，商場內也有美食與娛樂。",
+        pros: "坐著甚至躺著看電影超放鬆、冷氣舒適、能避開午後走累的疲勞。",
+        cons: "看電影期間大家無法聊天互動，較少共同拍照打卡的記憶點。",
+        videos: [
+          { label: "奢華影廳攻略", url: "https://www.youtube.com/watch?v=Yo43MigurJ4" },
+          { label: "杜比廳體驗解析", url: "https://www.youtube.com/watch?v=iQOquXxS7SI" }
+        ]
+      }
+    ];
 
-    // 支援官方 logoUrl 插槽，空白或載入失敗時自動切換為品牌色徽章
-    function renderBrandLogo(r) {
-      const logo = brandLogos[r.id] || { bg: '#E2E8F0', fg: '#334155', line1: '店', line2: 'LOGO', shape: 'rounded-2xl' };
-      const borderStyle = logo.border ? `border: 2px solid ${logo.border};` : '';
-      const fallbackHtml = `
-        <div class="logo-fallback w-16 h-16 shrink-0 flex flex-col items-center justify-center shadow-logo select-none ${logo.shape}"
-             style="background-color:${logo.bg}; color:${logo.fg}; ${borderStyle}">
-          <span class="text-sm font-black leading-none tracking-tight">${logo.line1}</span>
-          <span class="text-[9px] font-bold mt-1 leading-none opacity-90 tracking-tighter">${logo.line2}</span>
-        </div>
-      `;
-      if (r.logoUrl && r.logoUrl.trim() !== '') {
+    const dinnerData = [
+      { name: "21Plus", cat: "美式/義式", phone: "03-287-5921", desc: "招牌香草烤雞、烤半雞與炸雞拼盤。", logoUrl: "logos/華泰_01_21Plus.jpg", bg: "#1D4ED8", videos: [{ label: "千千進食中", url: "https://www.youtube.com/watch?v=jF9CXFhieUk" }, { label: "菜喳開箱", url: "https://www.youtube.com/watch?v=kQpju87iVcY" }] },
+      { name: "BABY DONKEY 野驢兒", cat: "美式/義式", phone: "0919-266-318", desc: "野性美味的歐陸風格創意料理。", logoUrl: "logos/華泰_02_BABY DONKEY 野驢兒.jpg", bg: "#EAB308", videos: [{ label: "GQ 主廚專訪", url: "https://www.youtube.com/watch?v=CAdtrsx5-PQ" }, { label: "台中店開箱", url: "https://www.youtube.com/watch?v=chi1aw6qI_8" }] },
+      { name: "BIG PIER HOUSE", cat: "美式/義式", phone: "03-287-2545", desc: "霸氣豪邁的美式手抓海鮮拼盤與活龍蝦雙堡。", logoUrl: "logos/華泰_03_BIG PIER HOUSE.png", bg: "#0284C7", videos: [{ label: "完整開箱", url: "https://www.youtube.com/watch?v=-9MW_ZT6z2M" }, { label: "YT Shorts", url: "https://www.youtube.com/shorts/lEBP6dI-PEs" }, { label: "小可生活誌", url: "https://www.youtube.com/watch?v=ZVQ2Wf704ag" }] },
+      { name: "gonnaEAT / gonna共樂遊", cat: "輕食/咖啡", phone: "03-287-5535", desc: "原型食物健康餐點與輕食。", logoUrl: "logos/華泰_04_gonnaEAT gonna共樂遊.png", bg: "#DC2626", videos: [{ label: "介紹 Shorts", url: "https://www.youtube.com/shorts/uXDN7IzlT-0" }, { label: "PLANA 實拍", url: "https://www.youtube.com/watch?v=Ms15o5ZSM_8" }, { label: "蟹堡日常", url: "https://www.youtube.com/watch?v=A2C4BNKwu1Q" }] },
+      { name: "nara thai cuisine", cat: "泰式/韓式", phone: "03-287-2927", desc: "連續多年榮獲米其林推薦的泰式料理。", logoUrl: "logos/華泰_05_nara thai cuisine.jpg", bg: "#6B21A8", videos: [{ label: "華泰店實拍", url: "https://www.youtube.com/watch?v=Bl9RkLDrNCw" }, { label: "宏匯店開箱", url: "https://www.youtube.com/watch?v=BiOVM6Dep2s" }] },
+      { name: "PRESERVE", cat: "輕食/咖啡", phone: "03-287-8838", desc: "主打健康蔬食與清新系貝果、咖啡。", logoUrl: "logos/華泰_06_PRESERVE.jpg", bg: "#475569", videos: [{ label: "Juneat", url: "https://www.youtube.com/watch?v=VQlTzqYugXM" }, { label: "HsinHung Chen", url: "https://www.youtube.com/watch?v=K2BEYkjyQis" }, { label: "台中店開箱", url: "https://www.youtube.com/watch?v=WWsX-dzM5oI" }] },
+      { name: "ROOTS CAFÉ", cat: "輕食/咖啡", phone: "03-287-0632", desc: "加拿大休閒品牌旗下的舒適輕食咖啡館。", logoUrl: "logos/華泰_07_ROOTS CAFÉ.jpg", bg: "#3F6212", videos: [{ label: "YT Shorts", url: "https://www.youtube.com/shorts/n5ymDN7U66k" }] },
+      { name: "Siam Siam 泰式料理", cat: "泰式/韓式", phone: "03-287-6056", desc: "道地酸辣開胃泰式料理與可愛泰迪犬冰磚泰奶。", logoUrl: "logos/華泰_08_Siam Siam 泰式料理.jpg", bg: "#A16207", videos: [{ label: "YT Shorts", url: "https://m.youtube.com/shorts/-7DWo6Kke9k" }] },
+      { name: "TGI FRIDAYS", cat: "美式/義式", phone: "03-287-0878", desc: "經典美式餐廳，招牌炭烤豬肋排與漢堡。", logoUrl: "", bg: "#DC2626", videos: [{ label: "華泰店紀錄", url: "https://www.youtube.com/watch?v=6HJdV6jyGeQ" }, { label: "官方頻道", url: "https://www.youtube.com/c/TGIFridaysTaiwan/videos" }] },
+      { name: "woosa 洋食パンケーキ", cat: "日式", phone: "03-287-7026", desc: "超人氣雲朵舒芙蕾鬆餅與起司瀑布和牛堡。", logoUrl: "logos/華泰_10_woosa 洋食パンケーキ.jpg", bg: "#F59E0B", videos: [{ label: "鬆餅和牛堡", url: "https://www.youtube.com/watch?v=keHPM2gXQg8" }, { label: "雲の鬆餅", url: "https://www.youtube.com/watch?v=549AWA3oJKk" }] },
+      { name: "YAYOI 彌生軒", cat: "日式", phone: "03-287-8434", desc: "日本國民定食品牌，現煮金芽米超好吃。", logoUrl: "logos/華泰_11_YAYOI 彌生軒.png", bg: "#65A30D", videos: [{ label: "華泰店 Shorts", url: "https://www.youtube.com/shorts/KLL12BuC_HQ" }, { label: "日台比較", url: "https://www.youtube.com/watch?v=I6L4m49m7xw" }] },
+      { name: "乾杯", cat: "鍋物/燒肉/鐵板", phone: "03-287-6511", desc: "全台最大乾杯，氣氛滿點的日式燒肉居酒屋。", logoUrl: "logos/華泰_12_乾杯.png", bg: "#1F2937", videos: [{ label: "乾杯TV 開箱", url: "https://www.youtube.com/watch?v=jOUVf9A5D3E" }, { label: "午間套餐開箱", url: "https://www.youtube.com/watch?v=OJ7Xigj-DMQ" }] },
+      { name: "勝博殿 日式炸豬排", cat: "日式", phone: "03-287-6322", desc: "外酥內嫩的經典日式炸豬排與高麗菜絲。", logoUrl: "", bg: "#991B1B", videos: [{ label: "特色介紹", url: "https://www.youtube.com/watch?v=7CHU3-XW8xA" }, { label: "華泰 vlog", url: "https://www.youtube.com/watch?v=YgdQo7DVJME" }] },
+      { name: "がってん寿司（合點壽司）", cat: "日式", phone: "03-287-2159", desc: "日本迴轉壽司名店（華泰三期），食材新鮮師傅現握。", logoUrl: "logos/華泰_14_がってん寿司 合點壽司.png", bg: "#EA580C", videos: [{ label: "實訪影片", url: "https://www.youtube.com/watch?v=VmI6IDFn6r0" }] },
+      { name: "春水堂", cat: "中式/港式/台式", phone: "03-287-5108", desc: "珍珠奶茶發源地，功夫麵與經典台味茶點。", logoUrl: "logos/華泰_15_春水堂 Chun Shui Tang.jpg", bg: "#9F1239", videos: [{ label: "台味用餐", url: "https://www.youtube.com/watch?v=N_lLOBSLvlc" }, { label: "珍奶實拍", url: "https://www.youtube.com/watch?v=bzfINmMNtds" }, { label: "好食少女開箱", url: "https://www.youtube.com/watch?v=0fqJUeklk8Q" }] },
+      { name: "時時香", cat: "中式/港式/台式", phone: "03-287-2186", desc: "瓦城集團旗下，集結川台粵經典下飯菜。", logoUrl: "logos/華泰_16_時時香 SHANN RICE BAR.svg", bg: "#EA580C", videos: [{ label: "華泰 vlog", url: "https://www.youtube.com/watch?v=8VOy8xMk0Tg" }, { label: "台中店開箱", url: "https://www.youtube.com/watch?v=SpIg-QPUVVY" }] },
+      { name: "涓豆腐", cat: "泰式/韓式", phone: "03-287-1938", desc: "精緻韓式料理，必吃嫩豆腐煲、海鮮煎餅與烘蛋捲。", logoUrl: "logos/華泰_17_涓豆腐 DUBU HOUSE KOREA.png", bg: "#1E293B", videos: [{ label: "華泰店 Shorts", url: "https://www.youtube.com/shorts/ZORqq_dV9Kc" }, { label: "韓國人實測", url: "https://www.youtube.com/watch?v=dphj8TO5Ovs" }] },
+      { name: "舞 紅花鐵板燒", cat: "鍋物/燒肉/鐵板", phone: "03-287-0159", desc: "主廚桌邊現煎精緻鐵板料理，視覺味覺雙享受。", logoUrl: "logos/華泰_18_舞 紅花鐵板燒 Hunghwa Teppanyaki.jpg", bg: "#B91C1C", videos: [{ label: "黃凱君開箱", url: "https://www.youtube.com/watch?v=R6GT9-bd8mQ" }, { label: "天母小貓", url: "https://www.youtube.com/watch?v=Ppx6NvsYH6M" }] },
+      { name: "華漾 DIM SUM 點心", cat: "中式/港式/台式", phone: "03-273-8680", desc: "現點現做的精緻港式點心與燒臘。", logoUrl: "logos/華泰_19_華漾 DIM SUM 點心.jpg", bg: "#92400E", videos: [{ label: "愛伯特推薦", url: "https://www.youtube.com/watch?v=DR_NWKLUNpU" }, { label: "完整開箱", url: "https://www.youtube.com/watch?v=yPEZFnIXs-k" }, { label: "1 分鐘介紹", url: "https://www.youtube.com/watch?v=Pnxqv-_UOw4" }] },
+      { name: "貓將 MEOW CHAN", cat: "日式", phone: "03-287-8191", desc: "可愛吸睛的日式料理，餐點美味好拍。", logoUrl: "", bg: "#E11D48", videos: [{ label: "攻略 Shorts", url: "https://www.youtube.com/shorts/BqcmDcQyuYo" }, { label: "限定菜 Shorts", url: "https://www.youtube.com/shorts/DMJoO3p80EU" }, { label: "A13 開箱", url: "https://www.youtube.com/watch?v=e8mrzSYdYb0" }] },
+      { name: "貳樓 Second Floor", cat: "美式/義式", phone: "03-287-7633", desc: "超人氣美式早午餐與義大利麵，「顛倒城市」空間超好拍。", logoUrl: "logos/華泰_21_貳樓 Second Floor.webp", bg: "#BE123C", videos: [{ label: "空間開箱", url: "https://www.youtube.com/watch?v=qJ1Xp1PEX-M" }] },
+      { name: "賴山嶼 青花椒．麻辣燙", cat: "鍋物/燒肉/鐵板", phone: "03-287-1672", desc: "香麻帶勁的青花椒麻辣燙，愛吃辣必選。", logoUrl: "logos/華泰_22_賴山嶼 青花椒 麻辣燙.png", bg: "#3F6212", videos: [{ label: "徐小虎實拍", url: "https://www.youtube.com/watch?v=OKEvZfbv_18" }, { label: "PLANA 開箱", url: "https://www.youtube.com/watch?v=57qCdqUK2s0" }, { label: "七張店開箱", url: "https://www.youtube.com/shorts/QxawkIF5nYs" }] },
+      { name: "麵屋一燈 ITTO", cat: "日式", phone: "03-287-7976", desc: "東京人氣濃厚魚介沾麵與海膽扇貝限定拉麵。", logoUrl: "logos/華泰_23_麵屋一燈 ITTO.jpg", bg: "#0F172A", videos: [{ label: "Lillian kuo 開箱", url: "https://www.youtube.com/watch?v=qAgPzppvSEY" }, { label: "台中店開箱", url: "https://www.youtube.com/watch?v=cTUjmvkyqs8" }] },
+      { name: "黑毛屋 KUROGEYA", cat: "鍋物/燒肉/鐵板", phone: "03-287-1119", desc: "桃園首家黑毛屋，日本和牛與伊比利豬精緻鍋物。", logoUrl: "logos/華泰_24_黑毛屋 KUROGEYA.png", bg: "#18181B", videos: [{ label: "乾杯TV 開箱", url: "https://www.youtube.com/watch?v=-JCSMn3Bpd0" }, { label: "壽喜燒 Shorts", url: "https://www.youtube.com/shorts/ezZwmia0EyM" }] }
+    ];
+
+    // 狀態管理
+    const selections = { transport: null, lunch: null, afternoon: null, dinner: null };
+    let lunchFilter = "全部";
+    let dinnerFilter = "全部";
+    let dinnerKeyword = "";
+    let cachedAdminVotes = [];
+
+    // =========================================================================
+    // 工具函式：Logo HTML（支援官方圖檔 + 破圖自動退回品牌色徽章）
+    // =========================================================================
+    function renderLogoHTML(item, fallbackText) {
+      const shortText = fallbackText.slice(0, 4);
+      if (item.logoUrl) {
         return `
-          <div class="w-16 h-16 shrink-0 relative ${logo.shape} overflow-hidden bg-white border border-slate-100 shadow-logo flex items-center justify-center">
-            <img src="${r.logoUrl}" alt="${r.name} Logo" class="w-full h-full object-contain p-1"
-                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-            <div class="hidden w-full h-full flex flex-col items-center justify-center"
-                 style="background-color:${logo.bg}; color:${logo.fg}; ${borderStyle}">
-              <span class="text-sm font-black leading-none tracking-tight">${logo.line1}</span>
-              <span class="text-[9px] font-bold mt-1 leading-none opacity-90 tracking-tighter">${logo.line2}</span>
-            </div>
-          </div>
-        `;
+          <div class="logo-box">
+            <img src="${item.logoUrl}" alt="${item.name} Logo" loading="lazy"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <div class="logo-fallback" style="display:none; background:${item.bg || '#FB7185'};">${shortText}</div>
+          </div>`;
       }
-      return fallbackHtml;
+      return `
+        <div class="logo-box">
+          <div class="logo-fallback" style="background:${item.bg || '#FB7185'};">${shortText}</div>
+        </div>`;
     }
 
-    // 午餐候選名單（已寫入 restaurant_logos.zip 的官方相對路徑）
-    const lunchRestaurants = [
-      {
-        id: 'l1',
-        name: '300° STEAK 青埔店',
-        logoUrl: 'logos/午餐_01_300° STEAK 青埔店.jpg',
-        area: '青埔高鐵特區',
-        meta: '高CP值 · 鐵板現煎原肉牛排',
-        desc: '鐵板現煎原肉牛排，高CP值平價享受。',
-        badge: 'bg-pastelBlue text-sky-800',
-        links: [
-          { label: 'YT Shorts 1', url: 'https://www.youtube.com/shorts/FRNZvBClzy4' },
-          { label: 'YT Shorts 2', url: 'https://www.youtube.com/shorts/CcXu37tOZXA' }
-        ]
-      },
-      {
-        id: 'l2',
-        name: '飲居 Behide Private',
-        logoUrl: 'logos/午餐_02_飲居 Behide Private.jpg',
-        area: '青埔高鐵特區',
-        meta: '4.4(371) · $400-600 · 低消500元',
-        desc: '森林系秘境餐酒館，鏡面水池造景，低消500元，附停車場。必點：奶油蛋黃雪牛義大利麵、燒烤豬肋排、生食級干貝串。',
-        badge: 'bg-pastelBlue text-sky-800',
-        links: [
-          { label: '完整開箱', url: 'https://www.youtube.com/watch?v=fo6zqek_5Zs' }
-        ]
-      },
-      {
-        id: 'l3',
-        name: '睦月餐酒 MoonYeast｜青埔店',
-        logoUrl: 'logos/午餐_03_睦月餐酒 MoonYeast 青埔店.jpg',
-        area: '青埔高鐵特區',
-        meta: '4.8(754) · $400-1,200 · 聚會首選',
-        desc: '二樓寬敞不吵雜。必點：松露起司薯條、北海道干貝胭脂蝦燉飯、清炒白酒蛤蜊麵。',
-        badge: 'bg-pastelBlue text-sky-800',
-        links: [
-          { label: '愛絲翠愛美食', url: 'https://www.youtube.com/watch?v=u9U7TO55CEs' },
-          { label: 'Su3 食記', url: 'https://www.youtube.com/watch?v=wPq90PYCiqM' },
-          { label: '電眼帥偉', url: 'https://www.youtube.com/watch?v=qUT0470Y2LI' }
-        ]
-      },
-      {
-        id: 'l4',
-        name: 'M3 Bistro 餐酒館',
-        logoUrl: 'logos/午餐_04_M3 Bistro 餐酒館.jpg',
-        area: '青埔高鐵特區',
-        meta: '4.6(410) · $400-1,200 · 週末DJ',
-        desc: '挑高氣派、二樓包廂、週末DJ。必點：海膽大蝦干貝燉飯、香煎鴨胸燻豬義大利麵、M3 特色炸雞。',
-        badge: 'bg-pastelBlue text-sky-800',
-        links: [
-          { label: 'Tracy 美食分享', url: 'https://www.youtube.com/watch?v=F7nfNyvGA9g' },
-          { label: 'YT Shorts', url: 'https://www.youtube.com/shorts/0FSOrf_zZMM' }
-        ]
-      },
-      {
-        id: 'l5',
-        name: 'Moon island 沐嶋 桃園旗艦店',
-        logoUrl: 'logos/午餐_05_Moon island 沐嶋 桃園旗艦店.png',
-        area: '桃園市區＆藝文特區',
-        meta: '4.3(794) · $400-600 · 免服務費',
-        desc: '龍山埤塘生態公園內、巨型月亮裝置、免服務費低消350元。必點：松露牛肝菌奶油燉飯、香辣金沙煙燻鴨胸燉飯、鹹蛋黃巴斯克蛋糕。',
-        badge: 'bg-pastelPink text-rose-800',
-        links: [
-          { label: 'YouTube 開箱', url: 'https://www.youtube.com/watch?v=Yw1z1pwy4G4' },
-          { label: 'IG 貼文', url: 'https://www.instagram.com/p/DWtdhkLINM_/' }
-        ]
-      },
-      {
-        id: 'l6',
-        name: 'Jellyfish Bistro & Bar 桃園水母餐酒館',
-        logoUrl: 'logos/午餐_06_Jellyfish Bistro 桃園水母餐酒館.jpg',
-        area: '桃園市區＆藝文特區',
-        meta: '4.8(2.4K) · $400-600 · 浮誇調酒',
-        desc: '變色水母牆與浮誇調酒「有喝有保庇」。必點：加勒比海墨魚卷義大利麵、雪花菲力牛松露燉飯、松露薯條。',
-        badge: 'bg-pastelPink text-rose-800',
-        links: [
-          { label: 'IG Reels', url: 'https://www.instagram.com/reel/C8J7ROyBtWd/?igsh=MWdta2F1M3pxOTlxaw==' },
-          { label: 'YouTube 探店', url: 'https://www.youtube.com/watch?v=NQoKEHp1PLY' }
-        ]
-      },
-      {
-        id: 'l7',
-        name: 'BOCCA 跳進嘴裡義式手作餐廳',
-        logoUrl: 'logos/午餐_07_BOCCA 跳進嘴裡義式手作餐廳.png',
-        area: '桃園市區＆藝文特區',
-        meta: '4.6(1.1K) · $400-600 · 手工麵條',
-        desc: '慶生贈送照片相框與提拉米蘇。必點：燻鮭魚奶油烏魚子手工緞帶麵($450)、主廚限量自製千層麵。',
-        badge: 'bg-pastelPink text-rose-800',
-        links: [
-          { label: '冰嘎ICE', url: 'https://www.youtube.com/watch?v=PjKIGKDOajc' },
-          { label: 'Tracy 美食分享', url: 'https://www.youtube.com/watch?v=5wQN22LN3Pc' },
-          { label: 'YC吃喝玩樂', url: 'https://www.youtube.com/watch?v=ZOEW7-3UTUk' }
-        ]
-      }
-    ];
-
-    const dinnerCategories = ['全部', '日式', '美式/義式', '韓式/泰式', '中式/台式/港式', '火鍋/燒肉/鐵板', '輕食/咖啡'];
-
-    const catColors = {
-      '日式': 'bg-pastelBlue text-sky-800 border-sky-200',
-      '美式/義式': 'bg-pastelPink text-rose-800 border-pink-200',
-      '韓式/泰式': 'bg-pastelLavender text-purple-800 border-purple-200',
-      '中式/台式/港式': 'bg-pastelYellow text-amber-800 border-amber-200',
-      '火鍋/燒肉/鐵板': 'bg-orange-100 text-orange-800 border-orange-200',
-      '輕食/咖啡': 'bg-emerald-100 text-emerald-800 border-emerald-200'
-    };
-
-    // 華泰名品城晚餐 24 家（已寫入 21 家官方相對路徑，其餘 3 家自動顯示品牌色徽章）
-    const dinnerRestaurants = [
-      { id: 'd1', name: '21Plus', logoUrl: 'logos/華泰_01_21Plus.jpg', phone: '03-287-5921', cat: '美式/義式', note: '招牌香草烤雞、烤半雞拼盤。', links: [{ label: '千千進食中', url: 'https://www.youtube.com/watch?v=jF9CXFhieUk' }, { label: '菜喳開箱', url: 'https://www.youtube.com/watch?v=kQpju87iVcY' }] },
-      { id: 'd2', name: 'BABY DONKEY 野驢兒', logoUrl: 'logos/華泰_02_BABY DONKEY 野驢兒.jpg', phone: '0919-266-318', cat: '美式/義式', note: '母品牌介紹（目前無華泰店開箱）。', links: [{ label: 'GQ 主廚專訪', url: 'https://www.youtube.com/watch?v=CAdtrsx5-PQ' }, { label: '台中店開箱', url: 'https://www.youtube.com/watch?v=chi1aw6qI_8' }] },
-      { id: 'd3', name: 'BIG PIER HOUSE', logoUrl: 'logos/華泰_03_BIG PIER HOUSE.png', phone: '03-287-2545', cat: '美式/義式', note: '華泰店美式手抓海鮮與活龍蝦雙堡。', links: [{ label: '完整開箱', url: 'https://www.youtube.com/watch?v=-9MW_ZT6z2M' }, { label: 'YT Shorts', url: 'https://www.youtube.com/shorts/lEBP6dI-PEs' }, { label: '小可生活誌', url: 'https://www.youtube.com/watch?v=ZVQ2Wf704ag' }] },
-      { id: 'd4', name: 'gonnaEAT / gonna共樂遊', logoUrl: 'logos/華泰_04_gonnaEAT gonna共樂遊.png', phone: '03-287-5535', cat: '輕食/咖啡', note: '華泰店原型食物健康餐點。', links: [{ label: '介紹 Shorts', url: 'https://www.youtube.com/shorts/uXDN7IzlT-0' }, { label: 'PLANA 實拍', url: 'https://www.youtube.com/watch?v=Ms15o5ZSM_8' }, { label: '蟹堡日常', url: 'https://www.youtube.com/watch?v=A2C4BNKwu1Q' }] },
-      { id: 'd5', name: 'nara thai cuisine', logoUrl: 'logos/華泰_05_nara thai cuisine.jpg', phone: '03-287-2927', cat: '韓式/泰式', note: '華泰店米其林推薦泰式料理。', links: [{ label: '華泰店實拍', url: 'https://www.youtube.com/watch?v=Bl9RkLDrNCw' }, { label: '宏匯店開箱', url: 'https://www.youtube.com/watch?v=BiOVM6Dep2s' }] },
-      { id: 'd6', name: 'PRESERVE', logoUrl: 'logos/華泰_06_PRESERVE.jpg', phone: '03-287-8838', cat: '輕食/咖啡', note: '華泰店健康蔬食與貝果早午餐。', links: [{ label: 'Juneat', url: 'https://www.youtube.com/watch?v=VQlTzqYugXM' }, { label: 'HsinHung Chen', url: 'https://www.youtube.com/watch?v=K2BEYkjyQis' }, { label: '台中店開箱', url: 'https://www.youtube.com/watch?v=WWsX-dzM5oI' }] },
-      { id: 'd7', name: 'ROOTS CAFÉ', logoUrl: 'logos/華泰_07_ROOTS CAFÉ.jpg', phone: '03-287-0632', cat: '輕食/咖啡', note: '華泰店一期2樓舒適咖啡廳。', links: [{ label: 'YT Shorts', url: 'https://www.youtube.com/shorts/n5ymDN7U66k' }] },
-      { id: 'd8', name: 'Siam Siam 泰式料理', logoUrl: 'logos/華泰_08_Siam Siam 泰式料理.jpg', phone: '03-287-6056', cat: '韓式/泰式', note: '華泰店泰迪犬冰磚泰奶超吸睛。', links: [{ label: 'YT Shorts', url: 'https://m.youtube.com/shorts/-7DWo6Kke9k' }] },
-      { id: 'd9', name: 'TGI FRIDAYS', logoUrl: '', phone: '03-287-0878', cat: '美式/義式', note: '經典美式餐廳與過節聚餐首選。', links: [{ label: '華泰店紀錄', url: 'https://www.youtube.com/watch?v=6HJdV6jyGeQ' }, { label: '官方頻道', url: 'https://www.youtube.com/c/TGIFridaysTaiwan/videos' }] },
-      { id: 'd10', name: 'woosa 洋食パンケーキ', logoUrl: 'logos/華泰_10_woosa 洋食パンケーキ.jpg', phone: '03-287-7026', cat: '日式', note: '雲朵舒芙蕾鬆餅與起司瀑布和牛堡。', links: [{ label: '鬆餅和牛堡', url: 'https://www.youtube.com/watch?v=keHPM2gXQg8' }, { label: '雲の鬆餅', url: 'https://www.youtube.com/watch?v=549AWA3oJKk' }] },
-      { id: 'd11', name: 'YAYOI 彌生軒', logoUrl: 'logos/華泰_11_YAYOI 彌生軒.png', phone: '03-287-8434', cat: '日式', note: '日本國民定食，一期3樓。', links: [{ label: '華泰店 Shorts', url: 'https://www.youtube.com/shorts/KLL12BuC_HQ' }, { label: '日台比較', url: 'https://www.youtube.com/watch?v=I6L4m49m7xw' }] },
-      { id: 'd12', name: '乾杯', logoUrl: 'logos/華泰_12_乾杯.png', phone: '03-287-6511', cat: '火鍋/燒肉/鐵板', note: '全台最大乾杯燒肉居酒屋。', links: [{ label: '乾杯TV 開箱', url: 'https://www.youtube.com/watch?v=jOUVf9A5D3E' }, { label: '午間套餐開箱', url: 'https://www.youtube.com/watch?v=OJ7Xigj-DMQ' }] },
-      { id: 'd13', name: '勝博殿 日式炸豬排', logoUrl: '', phone: '03-287-6322', cat: '日式', note: '外酥內嫩經典日式炸豬排。', links: [{ label: '特色介紹', url: 'https://www.youtube.com/watch?v=7CHU3-XW8xA' }, { label: '華泰 vlog', url: 'https://www.youtube.com/watch?v=YgdQo7DVJME' }] },
-      { id: 'd14', name: 'がってん寿司（合點壽司）', logoUrl: 'logos/華泰_14_がってん寿司 合點壽司.png', phone: '03-287-2159', cat: '日式', note: '台灣二號店（華泰三期）迴轉壽司。', links: [{ label: '實訪影片', url: 'https://www.youtube.com/watch?v=VmI6IDFn6r0' }] },
-      { id: 'd15', name: '春水堂', logoUrl: 'logos/華泰_15_春水堂 Chun Shui Tang.jpg', phone: '03-287-5108', cat: '中式/台式/港式', note: '經典台味珍奶與茶點。', links: [{ label: '台味用餐', url: 'https://www.youtube.com/watch?v=N_lLOBSLvlc' }, { label: '珍奶實拍', url: 'https://www.youtube.com/watch?v=bzfINmMNtds' }, { label: '好食少女開箱', url: 'https://www.youtube.com/watch?v=0fqJUeklk8Q' }] },
-      { id: 'd16', name: '時時香', logoUrl: 'logos/華泰_16_時時香 SHANN RICE BAR.svg', phone: '03-287-2186', cat: '中式/台式/港式', note: '川台粵經典下飯菜。', links: [{ label: '華泰 vlog', url: 'https://www.youtube.com/watch?v=8VOy8xMk0Tg' }, { label: '台中店開箱', url: 'https://www.youtube.com/watch?v=SpIg-QPUVVY' }] },
-      { id: 'd17', name: '涓豆腐', logoUrl: 'logos/華泰_17_涓豆腐 DUBU HOUSE KOREA.png', phone: '03-287-1938', cat: '韓式/泰式', note: '豆腐鍋、海鮮煎餅與烘蛋捲。', links: [{ label: '華泰店 Shorts', url: 'https://www.youtube.com/shorts/ZORqq_dV9Kc' }, { label: '韓國人實測', url: 'https://www.youtube.com/watch?v=dphj8TO5Ovs' }] },
-      { id: 'd18', name: '舞 紅花鐵板燒', logoUrl: 'logos/華泰_18_舞 紅花鐵板燒 Hunghwa Teppanyaki.jpg', phone: '03-287-0159', cat: '火鍋/燒肉/鐵板', note: '同系列精緻海陸鐵板燒開箱。', links: [{ label: '黃凱君開箱', url: 'https://www.youtube.com/watch?v=R6GT9-bd8mQ' }, { label: '天母小貓', url: 'https://www.youtube.com/watch?v=Ppx6NvsYH6M' }] },
-      { id: 'd19', name: '華漾 DIM SUM 點心', logoUrl: 'logos/華泰_19_華漾 DIM SUM 點心.jpg', phone: '03-273-8680', cat: '中式/台式/港式', note: '華泰店現點現做精緻港點。', links: [{ label: '愛伯特推薦', url: 'https://www.youtube.com/watch?v=DR_NWKLUNpU' }, { label: '完整開箱', url: 'https://www.youtube.com/watch?v=yPEZFnIXs-k' }, { label: '1 分鐘介紹', url: 'https://www.youtube.com/watch?v=Pnxqv-_UOw4' }] },
-      { id: 'd20', name: '貓將 MEOW CHAN', logoUrl: '', phone: '03-287-8191', cat: '日式', note: '華泰店限定菜與可愛日式料理。', links: [{ label: '攻略 Shorts', url: 'https://www.youtube.com/shorts/BqcmDcQyuYo' }, { label: '限定菜 Shorts', url: 'https://www.youtube.com/shorts/DMJoO3p80EU' }, { label: 'A13 開箱', url: 'https://www.youtube.com/watch?v=e8mrzSYdYb0' }] },
-      { id: 'd21', name: '貳樓 Second Floor', logoUrl: 'logos/華泰_21_貳樓 Second Floor.webp', phone: '03-287-7633', cat: '美式/義式', note: '紐約時代廣場「顛倒城市」空間。', links: [{ label: '空間開箱', url: 'https://www.youtube.com/watch?v=qJ1Xp1PEX-M' }] },
-      { id: 'd22', name: '賴山嶼 青花椒．麻辣燙', logoUrl: 'logos/華泰_22_賴山嶼 青花椒 麻辣燙.png', phone: '03-287-1672', cat: '火鍋/燒肉/鐵板', note: '華泰店秤重麻辣燙與冰粉。', links: [{ label: '徐小虎實拍', url: 'https://www.youtube.com/watch?v=OKEvZfbv_18' }, { label: 'PLANA 開箱', url: 'https://www.youtube.com/watch?v=57qCdqUK2s0' }, { label: '七張店開箱', url: 'https://www.youtube.com/shorts/QxawkIF5nYs' }] },
-      { id: 'd23', name: '麵屋一燈 ITTO', logoUrl: 'logos/華泰_23_麵屋一燈 ITTO.jpg', phone: '03-287-7976', cat: '日式', note: '華泰店冠軍沾麵與限定拉麵。', links: [{ label: 'Lillian kuo 開箱', url: 'https://www.youtube.com/watch?v=qAgPzppvSEY' }, { label: '台中店開箱', url: 'https://www.youtube.com/watch?v=cTUjmvkyqs8' }] },
-      { id: 'd24', name: '黑毛屋 KUROGEYA', logoUrl: 'logos/華泰_24_黑毛屋 KUROGEYA.png', phone: '03-287-1119', cat: '火鍋/燒肉/鐵板', note: '桃園首家黑毛屋和牛壽喜燒。', links: [{ label: '乾杯TV 開箱', url: 'https://www.youtube.com/watch?v=-JCSMn3Bpd0' }, { label: '壽喜燒 Shorts', url: 'https://www.youtube.com/shorts/ezZwmia0EyM' }] }
-    ];
-
-    // ================= 狀態管理 =================
-    const state = {
-      transport: null,
-      lunch: null,
-      afternoon: null,
-      dinner: null,
-      lunchFilter: '全部',
-      dinnerFilter: '全部',
-      dinnerQuery: '',
-      isAdmin: false,
-      activeNav: 'secTransport',
-      lastResultText: ''
-    };
-
-    // ================= 動態效果工具函式 =================
-
-    // 7. Jelly Button 觸發
-    function triggerJelly(el) {
-      if (!el) return;
-      el.classList.remove('is-jelly');
-      void el.offsetWidth;
-      el.classList.add('is-jelly');
+    // 動態效果：果凍彈跳按鈕
+    function triggerJelly(btn) {
+      btn.classList.remove('jelly-anim');
+      void btn.offsetWidth;
+      btn.classList.add('jelly-anim');
     }
 
-    // 8. Click Confetti Pop (噴出 7 顆愛心/星星 + 擴散圓環)
-    function popConfetti(x, y) {
-      if (typeof x !== 'number' || typeof y !== 'number' || (x === 0 && y === 0)) {
-        x = window.innerWidth / 2;
-        y = window.innerHeight / 2;
-      }
-      const ring = document.createElement('div');
-      ring.className = 'confetti-ring';
-      ring.style.left = `${x}px`;
-      ring.style.top = `${y}px`;
-      document.body.appendChild(ring);
-      requestAnimationFrame(() => {
-        ring.style.transform = 'translate(-50%, -50%) scale(2.8)';
-        ring.style.opacity = '0';
-      });
-      setTimeout(() => ring.remove(), 550);
-
-      const symbols = ['💖', '⭐', '✨', '🌸', '💗', '💫', '🎉'];
+    // 動態效果：點擊噴出小物 (Click Confetti Pop)
+    function popConfetti(e) {
+      const emojis = ['💖', '✨', '🌸', '⭐', '🎀', '🥳', '💕'];
+      const x = e?.clientX || window.innerWidth / 2;
+      const y = e?.clientY || window.innerHeight / 2;
       for (let i = 0; i < 7; i++) {
-        const p = document.createElement('span');
-        p.className = 'confetti-particle';
-        p.textContent = symbols[i % symbols.length];
-        p.style.left = `${x}px`;
-        p.style.top = `${y}px`;
-        p.style.opacity = '1';
-        p.style.transform = 'translate(-50%, -50%) scale(0.4)';
-        document.body.appendChild(p);
-
-        const angle = (-Math.PI * 0.85) + (i / 6) * (Math.PI * 0.7) + (Math.random() - 0.5) * 0.2;
-        const dist = 45 + Math.random() * 55;
-        const tx = Math.cos(angle) * dist;
-        const ty = Math.sin(angle) * dist - 15;
-        const rot = (Math.random() - 0.5) * 260;
-
-        requestAnimationFrame(() => {
-          p.style.transform = `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(1.1) rotate(${rot}deg)`;
-          p.style.opacity = '0';
-        });
-        setTimeout(() => p.remove(), 800);
+        const el = document.createElement('span');
+        el.className = 'confetti-item';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        const angle = (-Math.PI / 2) + (Math.random() - 0.5) * 1.9;
+        const dist = 60 + Math.random() * 80;
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+        el.style.setProperty('--rot', `${(Math.random() - 0.5) * 180}deg`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 920);
       }
     }
 
-    // 9. Toast Stack (通知堆疊，最多 3 則，3 秒後自動滑出)
-    function showToast(msg, icon = '✨') {
+    // 動態效果：通知堆疊 (Toast Stack)
+    function showToast(msg) {
       const stack = document.getElementById('toastStack');
-      while (stack.children.length >= 3) {
-        stack.firstElementChild.remove();
-      }
-      const wrapper = document.createElement('div');
-      wrapper.className = 'toast-wrapper pointer-events-auto';
-      wrapper.innerHTML = `
-        <div class="toast-inner">
-          <div class="toast-pop flex items-center gap-2.5 bg-white/95 backdrop-blur-md border border-rose-200 shadow-lg rounded-2xl px-4 py-3 text-xs font-bold text-slate-700">
-            <span class="w-7 h-7 rounded-full bg-pastelPink flex items-center justify-center text-sm shrink-0">${icon}</span>
-            <span class="flex-1 leading-snug">${msg}</span>
-            <span class="text-[10px] text-slate-400 shrink-0">剛剛</span>
-          </div>
-        </div>
-      `;
-      stack.appendChild(wrapper);
-      setTimeout(() => {
-        wrapper.classList.add('out');
-        setTimeout(() => wrapper.remove(), 380);
-      }, 3000);
+      const el = document.createElement('div');
+      el.className = 'toast-msg';
+      el.innerHTML = msg;
+      stack.appendChild(el);
+      if (stack.children.length > 3) stack.firstChild.remove();
+      setTimeout(() => el.remove(), 3200);
     }
 
-    // 1. Sliding Nav Highlight 邏輯
-    const slidingNav = document.getElementById('slidingNav');
-    const navPill = document.getElementById('navHighlightPill');
-    const navBtns = Array.from(document.querySelectorAll('.sliding-nav-btn'));
-
-    function moveNavPillTo(btn) {
-      if (!btn || !navPill) return;
-      navPill.style.width = `${btn.offsetWidth}px`;
-      navPill.style.transform = `translateX(${btn.offsetLeft}px)`;
-      navBtns.forEach(b => b.classList.toggle('is-highlighted', b === btn));
-    }
-
-    navBtns.forEach(btn => {
-      btn.addEventListener('pointerenter', () => moveNavPillTo(btn));
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.nav;
-        if (target === 'admin') {
-          openAdminFlow();
-          return;
-        }
-        state.activeNav = target;
-        if (state.isAdmin) switchToVote();
-        const el = document.getElementById(target);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        moveNavPillTo(btn);
-      });
-    });
-
-    slidingNav.addEventListener('pointerleave', () => {
-      const activeKey = state.isAdmin ? 'admin' : state.activeNav;
-      const activeBtn = navBtns.find(b => b.dataset.nav === activeKey) || navBtns[0];
-      moveNavPillTo(activeBtn);
-    });
-
-    // 2. 更新步驟進度條 (Step Progress)
-    function updateStepProgress() {
-      const checks = [!!state.transport, !!state.lunch, !!state.afternoon, !!state.dinner];
-      const completedCount = checks.filter(Boolean).length;
-      const fillRatio = completedCount === 0 ? 0 : Math.min(1, (completedCount === 4 ? 1 : completedCount / 3));
-      document.getElementById('stepLineFill').style.transform = `scaleX(${fillRatio})`;
-
-      let firstIncomplete = checks.findIndex(c => !c);
-      for (let i = 0; i < 4; i++) {
-        const node = document.getElementById(`stepNode${i + 1}`);
-        node.classList.toggle('done', checks[i]);
-        node.classList.toggle('on', i === firstIncomplete);
-      }
-    }
-
-    // 4. Segmented Control 滑塊定位
-    function positionSegSlider(containerId, sliderId, activeSelector) {
-      const container = document.getElementById(containerId);
-      const slider = document.getElementById(sliderId);
-      if (!container || !slider) return;
-      const activeBtn = container.querySelector(activeSelector);
-      if (!activeBtn) return;
-      slider.style.setProperty('--seg-x', `${activeBtn.offsetLeft}px`);
-      slider.style.setProperty('--seg-w', `${activeBtn.offsetWidth}px`);
-    }
-
-    // 5. Spotlight Card 座標計算
-    document.querySelectorAll('.spotlight-grid').forEach(grid => {
-      grid.addEventListener('mousemove', (e) => {
-        grid.querySelectorAll('.spotlight-card').forEach(card => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--x', `${e.clientX - rect.left}px`);
-          card.style.setProperty('--y', `${e.clientY - rect.top}px`);
-        });
-      });
-    });
-
-    // 3. Gentle Fade Up Scroll Observer
-    const fadeObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          fadeObserver.unobserve(entry.target);
+    // 更新步驟進度條
+    function updateProgress() {
+      const keys = ['transport', 'lunch', 'afternoon', 'dinner'];
+      let doneCount = 0;
+      keys.forEach((k, idx) => {
+        const stepEl = document.querySelector(`.step-item[data-step="${idx}"]`);
+        const dotEl = document.getElementById(`dot-${idx}`);
+        if (selections[k]) {
+          doneCount++;
+          stepEl.classList.add('done');
+          stepEl.classList.remove('on');
+          dotEl.textContent = '✓';
+        } else {
+          stepEl.classList.remove('done');
+          dotEl.textContent = String(idx + 1);
         }
       });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
-
-    // ================= 資料存取 =================
-    function getVotes() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
-    }
-    function saveVotes(votes) { localStorage.setItem(STORAGE_KEY, JSON.stringify(votes)); }
-
-    function renderVideoLinks(links) {
-      return links.map(l => `
-        <a href="${l.url}" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-roseDeep text-[11px] font-bold transition whitespace-nowrap">
-          ▶ ${l.label}
-        </a>
-      `).join('');
+      const firstUndone = keys.findIndex(k => !selections[k]);
+      document.querySelectorAll('.step-item').forEach((el, idx) => {
+        if (idx === firstUndone) el.classList.add('on');
+        else if (!selections[keys[idx]]) el.classList.remove('on');
+      });
+      document.getElementById('stepLineFill').style.transform = `scaleX(${doneCount / 4})`;
+      document.getElementById('progressSummary').textContent = `已完成 ${doneCount} / 4 項選擇`;
     }
 
-    // ================= 渲染前台 =================
+    function selectOption(type, value, btn, event) {
+      selections[type] = value;
+      triggerJelly(btn);
+      popConfetti(event);
+      showToast(`已選擇：<strong>${value}</strong>`);
+      updateProgress();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 渲染各區塊
+    // =========================================================================
     function renderTransport() {
-      const container = document.getElementById('transportGrid');
-      container.innerHTML = transportOptions.map(opt => {
-        const selected = state.transport === opt.shortTitle;
+      const grid = document.getElementById('transportGrid');
+      grid.innerHTML = transportData.map(t => {
+        const isSel = selections.transport === t.id;
         return `
-          <div class="spotlight-card focus-card bg-white rounded-3xl p-5 sm:p-6 border-2 shadow-card flex flex-col justify-between gap-4
-            ${selected ? 'bg-sky-50/70 border-sky-400 ring-4 ring-sky-100' : 'border-transparent hover:border-sky-200'}">
-            <div class="space-y-3">
-              <div class="flex items-start justify-between gap-3">
-                <div class="flex items-center gap-3">
-                  <div class="w-14 h-14 rounded-2xl bg-pastelBlue flex items-center justify-center text-3xl shrink-0 shadow-sm">${opt.icon}</div>
-                  <div>
-                    <h4 class="font-black text-base sm:text-lg text-slate-800">${opt.title}</h4>
-                    <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold">⏱️ 通車：${opt.time}</span>
-                  </div>
-                </div>
-                ${selected ? '<span class="px-2.5 py-0.5 rounded-full bg-sky-500 text-white text-[11px] font-bold shrink-0">✓ 已選</span>' : ''}
+          <div class="spot-card ${isSel ? 'selected' : ''}">
+            <span class="selected-ribbon">✓ 已選擇</span>
+            <div class="logo-row">
+              <div class="logo-box">
+                <div class="logo-fallback" style="background:${t.color}; font-size:0.95rem;">${t.badge}</div>
               </div>
-              <div class="rounded-2xl bg-[#FFFBF7] border border-sky-100 p-3.5 space-y-2 text-xs sm:text-sm">
-                <p><span class="font-black text-slate-700">💰 票價：</span><span class="text-slate-600">${opt.price}</span></p>
-                <p><span class="font-black text-emerald-700">✅ 優點：</span><span class="text-slate-600">${opt.pros}</span></p>
-                <p><span class="font-black text-rose-600">⚠️ 缺點：</span><span class="text-slate-600">${opt.cons}</span></p>
+              <div>
+                <div class="card-title">${t.title}</div>
+                <div class="card-sub">
+                  <span class="pill-mini">⏱ ${t.time}</span>
+                </div>
               </div>
             </div>
-            <button onclick="selectTransport('${opt.shortTitle}', event)"
-              class="jelly-btn w-full py-2.5 rounded-2xl font-bold text-sm transition cursor-pointer
-              ${selected ? 'bg-sky-500 text-white shadow-sm' : 'bg-pastelBlue hover:bg-sky-200 text-sky-900'}">
-              ${selected ? '已選擇此交通方式 ✓' : `投票選${opt.shortTitle}`}
+            <div class="card-body">
+              <div><strong>💰 票價參考：</strong>${t.price}</div>
+              <div class="pro-con-box">
+                <div style="margin-bottom:4px;"><strong>✅ 優點：</strong>${t.pros}</div>
+                <div><strong>⚠️ 缺點：</strong>${t.cons}</div>
+              </div>
+            </div>
+            <button type="button" class="vote-btn" onclick="selectOption('transport', '${t.id}', this, event)">
+              ${isSel ? '✓ 已選這個交通方式' : '投票選這個交通方式'}
             </button>
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
 
     function renderLunch() {
-      const container = document.getElementById('lunchGrid');
-      const filtered = state.lunchFilter === '全部'
-        ? lunchRestaurants
-        : lunchRestaurants.filter(r => r.area === state.lunchFilter);
-
-      container.innerHTML = filtered.map(r => {
-        const selected = state.lunch === r.name;
+      const grid = document.getElementById('lunchGrid');
+      const list = lunchData.filter(item => lunchFilter === '全部' || item.area === lunchFilter);
+      grid.innerHTML = list.map(item => {
+        const isSel = selections.lunch === item.name;
+        const vids = item.videos.map(v => `<a class="video-btn" href="${v.url}" target="_blank" rel="noopener">🎬 ${v.label}</a>`).join('');
         return `
-          <div class="spotlight-card focus-card bg-white rounded-3xl p-5 border-2 shadow-card flex flex-col justify-between gap-4
-            ${selected ? 'border-coral ring-4 ring-rose-100 bg-rose-50/30' : 'border-transparent hover:border-rose-200'}">
-            <div class="space-y-3">
-              <div class="flex items-start gap-3.5">
-                ${renderBrandLogo(r)}
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${r.badge}">${r.area}</span>
-                    ${selected ? '<span class="px-2.5 py-0.5 rounded-full bg-roseDeep text-white text-[11px] font-bold">✓ 已選擇</span>' : ''}
-                  </div>
-                  <h4 class="text-base sm:text-lg font-black text-slate-800 leading-snug mt-1">${r.name}</h4>
-                  <p class="text-xs font-bold text-rose-500 mt-0.5">${r.meta}</p>
+          <div class="spot-card ${isSel ? 'selected' : ''}">
+            <span class="selected-ribbon">✓ 已選擇</span>
+            <div class="logo-row">
+              ${renderLogoHTML(item, item.name)}
+              <div>
+                <div class="card-title">${item.name}</div>
+                <div class="card-sub">
+                  <span class="pill-mini pink">${item.area}</span>
+                  <span>${item.meta}</span>
                 </div>
               </div>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${r.desc}</p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                ${renderVideoLinks(r.links)}
-              </div>
             </div>
-            <button onclick="selectLunch('${r.name.replace(/'/g, "\\'")}', event)"
-              class="jelly-btn w-full py-2.5 rounded-2xl font-bold text-sm transition cursor-pointer
-              ${selected ? 'bg-roseDeep text-white shadow-sm' : 'bg-pastelPink hover:bg-rose-200 text-rose-800'}">
-              ${selected ? '已投票選這家 ❤️' : '投票選這家'}
+            <div class="card-body">
+              <div>${item.highlight}</div>
+              <div><strong>🍽️ 必點：</strong>${item.must}</div>
+            </div>
+            <div class="video-links">${vids}</div>
+            <button type="button" class="vote-btn" onclick="selectOption('lunch', '${item.name}', this, event)">
+              ${isSel ? '✓ 已選這家午餐' : '投票選這家'}
             </button>
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
 
     function renderAfternoon() {
-      const container = document.getElementById('afternoonGrid');
-      container.innerHTML = afternoonOptions.map(opt => {
-        const selected = state.afternoon === opt.title;
+      const grid = document.getElementById('afternoonGrid');
+      grid.innerHTML = afternoonData.map(a => {
+        const isSel = selections.afternoon === a.id;
+        const vids = a.videos.map(v => `<a class="video-btn" href="${v.url}" target="_blank" rel="noopener">🎬 ${v.label}</a>`).join('');
         return `
-          <div class="spotlight-card focus-card bg-white rounded-3xl p-5 sm:p-6 border-2 shadow-card flex flex-col justify-between gap-4
-            ${selected ? 'bg-purple-50/70 border-purple-400 ring-4 ring-purple-100' : 'border-transparent hover:border-purple-200'}">
-            <div class="space-y-3">
-              <div class="flex items-start justify-between gap-3">
-                <div class="flex items-center gap-3">
-                  <div class="w-14 h-14 rounded-2xl bg-pastelLavender flex items-center justify-center text-3xl shrink-0 shadow-sm">${opt.icon}</div>
-                  <div>
-                    <h4 class="font-black text-lg text-slate-800">${opt.title}</h4>
-                    <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[11px] font-bold">青埔高鐵特區景點</span>
-                  </div>
-                </div>
-                ${selected ? '<span class="px-2.5 py-0.5 rounded-full bg-purple-600 text-white text-[11px] font-bold shrink-0">✓ 已選</span>' : ''}
+          <div class="spot-card ${isSel ? 'selected' : ''}">
+            <span class="selected-ribbon">✓ 已選擇</span>
+            <div class="logo-row">
+              <div class="logo-box">
+                <div class="logo-fallback" style="background:${a.color}; font-size:0.9rem;">${a.badge}</div>
               </div>
-              <div class="rounded-2xl bg-[#FFFBF7] border border-purple-100 p-3.5 space-y-2 text-xs sm:text-sm">
-                <p><span class="font-black text-purple-700">✨ 亮點：</span><span class="text-slate-600">${opt.feature}</span></p>
-                <p><span class="font-black text-emerald-700">✅ 優點：</span><span class="text-slate-600">${opt.pros}</span></p>
-                <p><span class="font-black text-rose-600">⚠️ 缺點：</span><span class="text-slate-600">${opt.cons}</span></p>
-              </div>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                ${renderVideoLinks(opt.links)}
+              <div>
+                <div class="card-title">${a.title}</div>
+                <div class="card-sub"><span class="pill-mini yellow">下午主行程</span></div>
               </div>
             </div>
-            <button onclick="selectAfternoon('${opt.title}', event)"
-              class="jelly-btn w-full py-2.5 rounded-2xl font-bold text-sm transition cursor-pointer
-              ${selected ? 'bg-purple-600 text-white shadow-sm' : 'bg-pastelLavender hover:bg-purple-200 text-purple-900'}">
-              ${selected ? '已選擇此下午行程 ✓' : '投票選這個行程'}
+            <div class="card-body">
+              <div><strong>✨ 特色亮點：</strong>${a.feature}</div>
+              <div class="pro-con-box">
+                <div style="margin-bottom:4px;"><strong>✅ 優點：</strong>${a.pros}</div>
+                <div><strong>⚠️ 缺點：</strong>${a.cons}</div>
+              </div>
+            </div>
+            <div class="video-links">${vids}</div>
+            <button type="button" class="vote-btn" onclick="selectOption('afternoon', '${a.id}', this, event)">
+              ${isSel ? '✓ 已選這個景點' : '投票選這個景點'}
             </button>
-          </div>
-        `;
+          </div>`;
       }).join('');
-    }
-
-    function renderDinnerFilters() {
-      const container = document.getElementById('dinnerFilters');
-      container.innerHTML = dinnerCategories.map(cat => {
-        const active = state.dinnerFilter === cat;
-        const count = cat === '全部' ? dinnerRestaurants.length : dinnerRestaurants.filter(r => r.cat === cat).length;
-        return `
-          <button onclick="setDinnerFilter('${cat}')" data-cat="${cat}"
-            class="seg-btn dinner-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold cursor-pointer
-            ${active ? 'active text-white' : 'text-slate-600 hover:text-amber-700'}">
-            ${cat} (${count})
-          </button>
-        `;
-      }).join('');
-      requestAnimationFrame(() => positionSegSlider('dinnerSegControl', 'dinnerSegSlider', '.dinner-filter-btn.active'));
     }
 
     function renderDinner() {
-      const container = document.getElementById('dinnerGrid');
-      const emptyState = document.getElementById('dinnerEmpty');
-      const q = state.dinnerQuery.trim().toLowerCase();
-
-      const filtered = dinnerRestaurants.filter(r => {
-        const matchCat = state.dinnerFilter === '全部' || r.cat === state.dinnerFilter;
-        const matchQ = !q || r.name.toLowerCase().includes(q) || r.note.toLowerCase().includes(q) || r.cat.toLowerCase().includes(q);
-        return matchCat && matchQ;
+      const grid = document.getElementById('dinnerGrid');
+      const kw = dinnerKeyword.trim().toLowerCase();
+      const list = dinnerData.filter(item => {
+        const matchCat = dinnerFilter === '全部' || item.cat === dinnerFilter;
+        const matchKw = !kw || item.name.toLowerCase().includes(kw) || item.desc.toLowerCase().includes(kw);
+        return matchCat && matchKw;
       });
-
-      if (filtered.length === 0) {
-        container.innerHTML = '';
-        emptyState.classList.remove('hidden');
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px; color:#64748B;">找不到符合「${dinnerKeyword}」的華泰餐廳 😢</div>`;
         return;
       }
-      emptyState.classList.add('hidden');
-
-      container.innerHTML = filtered.map(r => {
-        const selected = state.dinner === r.name;
-        const badgeStyle = catColors[r.cat] || 'bg-slate-100 text-slate-700';
+      grid.innerHTML = list.map(item => {
+        const isSel = selections.dinner === item.name;
+        const vids = item.videos.map(v => `<a class="video-btn" href="${v.url}" target="_blank" rel="noopener">🎬 ${v.label}</a>`).join('');
         return `
-          <div class="spotlight-card focus-card bg-white rounded-3xl p-4 border-2 shadow-card flex flex-col justify-between gap-3
-            ${selected ? 'border-amber-500 ring-4 ring-amber-100 bg-amber-50/30' : 'border-transparent hover:border-amber-200'}">
-            <div class="space-y-2.5">
-              <div class="flex items-start gap-3">
-                ${renderBrandLogo(r)}
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center flex-wrap gap-1.5">
-                    <span class="px-2 py-0.5 rounded-full bg-rose-100 text-roseDeep text-[10px] font-black">華泰店</span>
-                    <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${badgeStyle}">${r.cat}</span>
-                  </div>
-                  <h4 class="text-sm sm:text-base font-black text-slate-800 leading-snug mt-1">${r.name}</h4>
-                  <p class="text-[11px] text-slate-400 font-medium mt-0.5">📞 ${r.phone}</p>
+          <div class="spot-card ${isSel ? 'selected' : ''}">
+            <span class="selected-ribbon">✓ 已選擇</span>
+            <div class="logo-row">
+              ${renderLogoHTML(item, item.name)}
+              <div>
+                <div class="card-title">${item.name}</div>
+                <div class="card-sub">
+                  <span class="pill-mini mint">華泰店</span>
+                  <span class="pill-mini">${item.cat}</span>
                 </div>
               </div>
-              <p class="text-xs text-slate-600 leading-relaxed">${r.note}</p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                ${renderVideoLinks(r.links)}
-              </div>
             </div>
-            <button onclick="selectDinner('${r.name.replace(/'/g, "\\'")}', event)"
-              class="jelly-btn w-full py-2 rounded-2xl font-bold text-xs sm:text-sm transition cursor-pointer
-              ${selected ? 'bg-amber-500 text-white shadow-sm' : 'bg-pastelYellow hover:bg-amber-200 text-amber-900'}">
-              ${selected ? '✓ 已選這家晚餐' : '投票選這家'}
+            <div class="card-body">
+              <div>${item.desc}</div>
+              <div style="font-size:0.78rem; color:#94A3B8;">📞 ${item.phone}</div>
+            </div>
+            <div class="video-links">${vids}</div>
+            <button type="button" class="vote-btn" onclick="selectOption('dinner', '${item.name}', this, event)">
+              ${isSel ? '✓ 已選這家晚餐' : '投票選這家'}
             </button>
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
 
-    function updateSummaryBar() {
-      document.getElementById('sumTransport').textContent = state.transport || '未選';
-      document.getElementById('sumLunch').textContent = state.lunch || '未選';
-      document.getElementById('sumAfternoon').textContent = state.afternoon || '未選';
-      document.getElementById('sumDinner').textContent = state.dinner || '未選';
-      updateStepProgress();
+    function renderAll() {
+      renderTransport();
+      renderLunch();
+      renderAfternoon();
+      renderDinner();
+      bindSpotlight();
     }
 
-    // ================= 選擇動作 =================
-    window.selectTransport = (val, e) => {
-      state.transport = val;
-      if (e) { popConfetti(e.clientX, e.clientY); triggerJelly(e.currentTarget); }
-      renderTransport(); updateSummaryBar();
-      showToast(`已選擇交通：${val}`, '🚄');
-    };
-    window.selectLunch = (val, e) => {
-      state.lunch = val;
-      if (e) { popConfetti(e.clientX, e.clientY); triggerJelly(e.currentTarget); }
-      renderLunch(); updateSummaryBar();
-      showToast(`已選擇午餐：${val}`, '🍽️');
-    };
-    window.selectAfternoon = (val, e) => {
-      state.afternoon = val;
-      if (e) { popConfetti(e.clientX, e.clientY); triggerJelly(e.currentTarget); }
-      renderAfternoon(); updateSummaryBar();
-      showToast(`已選擇下午：${val}`, '🐠');
-    };
-    window.selectDinner = (val, e) => {
-      state.dinner = val;
-      if (e) { popConfetti(e.clientX, e.clientY); triggerJelly(e.currentTarget); }
-      renderDinner(); updateSummaryBar();
-      showToast(`已選擇晚餐：${val}`, '🛍️');
-    };
-    window.setDinnerFilter = (cat) => {
-      state.dinnerFilter = cat;
-      renderDinnerFilters();
-      renderDinner();
-    };
-
-    // 午餐 Segmented Control 點擊
-    document.querySelectorAll('.lunch-filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.lunchFilter = btn.dataset.filter;
-        document.querySelectorAll('.lunch-filter-btn').forEach(b => {
-          b.classList.toggle('text-white', b === btn);
-          b.classList.toggle('text-slate-600', b !== btn);
-        });
-        positionSegSlider('lunchSegControl', 'lunchSegSlider', '.lunch-filter-btn.text-white');
-        renderLunch();
+    // =========================================================================
+    // PDF 動態效果綁定：Spotlight Card、Sliding Nav、Segmented Control、Fade Up
+    // =========================================================================
+    function bindSpotlight() {
+      document.querySelectorAll('.card-grid').forEach(grid => {
+        grid.onmousemove = e => {
+          grid.querySelectorAll('.spot-card').forEach(card => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--y', `${e.clientY - rect.top}px`);
+          });
+        };
       });
-    });
+    }
 
-    // 晚餐搜尋
-    const dinnerSearch = document.getElementById('dinnerSearch');
-    const clearSearch = document.getElementById('clearSearch');
-    dinnerSearch.addEventListener('input', (e) => {
-      state.dinnerQuery = e.target.value;
-      clearSearch.classList.toggle('hidden', !e.target.value);
-      renderDinner();
-    });
-    clearSearch.addEventListener('click', () => {
-      dinnerSearch.value = '';
-      state.dinnerQuery = '';
-      clearSearch.classList.add('hidden');
-      renderDinner();
-    });
+    function initSlidingNav() {
+      const nav = document.getElementById('topNav');
+      const pill = document.getElementById('navPill');
+      const items = [...nav.querySelectorAll('a, button')];
+      let activeItem = nav.querySelector('.active') || items[0];
 
-    // 送出投票
-    document.getElementById('btnSubmitVote').addEventListener('click', (e) => {
-      triggerJelly(e.currentTarget);
+      function movePill(el) {
+        if (!el) return;
+        pill.style.width = `${el.offsetWidth}px`;
+        pill.style.transform = `translateX(${el.offsetLeft}px)`;
+      }
+      movePill(activeItem);
+      window.addEventListener('resize', () => movePill(activeItem));
+
+      items.forEach(item => {
+        item.addEventListener('pointerenter', () => {
+          items.forEach(i => i.classList.remove('active'));
+          item.classList.add('active');
+          movePill(item);
+        });
+        item.addEventListener('click', () => {
+          activeItem = item;
+          movePill(activeItem);
+        });
+      });
+      nav.addEventListener('pointerleave', () => {
+        items.forEach(i => i.classList.remove('active'));
+        activeItem.classList.add('active');
+        movePill(activeItem);
+      });
+    }
+
+    function initSegmented(id, onChange) {
+      const wrap = document.getElementById(id);
+      const slider = wrap.querySelector('.seg-slider');
+      const buttons = [...wrap.querySelectorAll('button')];
+
+      function move(btn) {
+        slider.style.width = `${btn.offsetWidth}px`;
+        slider.style.transform = `translateX(${btn.offsetLeft}px)`;
+      }
+      setTimeout(() => move(wrap.querySelector('.active') || buttons[0]), 60);
+      window.addEventListener('resize', () => move(wrap.querySelector('.active') || buttons[0]));
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          move(btn);
+          onChange(btn.dataset.filter);
+        });
+      });
+    }
+
+    function initFadeUp() {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+    }
+
+    // =========================================================================
+    // Google Apps Script 雲端資料庫 API 串接
+    // =========================================================================
+    async function submitVoteToCloud(voteData) {
+      const localVotes = JSON.parse(localStorage.getItem('xiaohui_votes') || '[]');
+      localVotes.push(voteData);
+      localStorage.setItem('xiaohui_votes', JSON.stringify(localVotes));
+
+      try {
+        await fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(voteData)
+        });
+        return { ok: true, mode: 'cloud' };
+      } catch (err) {
+        console.error('雲端寫入失敗，已暫存本機：', err);
+        return { ok: false, mode: 'local' };
+      }
+    }
+
+    async function fetchVotesFromCloud() {
+      try {
+        const res = await fetch(GAS_API_URL);
+        const data = await res.json();
+        if (data && data.status === 'ok' && Array.isArray(data.votes)) {
+          return { votes: data.votes, source: '🟢 已連線 Google 試算表雲端資料庫' };
+        }
+        throw new Error('回傳格式不正確');
+      } catch (err) {
+        console.warn('無法連線雲端，改用本機快取：', err);
+        const localVotes = JSON.parse(localStorage.getItem('xiaohui_votes') || '[]');
+        return { votes: localVotes, source: '🟠 離線模式：顯示本機快取' };
+      }
+    }
+
+    // 送出投票事件
+    document.getElementById('submitBtn').addEventListener('click', async e => {
       const name = document.getElementById('voterName').value.trim();
       if (!name) {
-        showToast('請先在上方填寫你的暱稱喔！', '⚠️');
+        showToast('⚠️ 請先輸入你的名字！');
         document.getElementById('voterName').focus();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
-      if (!state.transport || !state.lunch || !state.afternoon || !state.dinner) {
-        showToast('交通、午餐、下午、晚餐都要選喔！', '⚠️');
+      if (!selections.transport || !selections.lunch || !selections.afternoon || !selections.dinner) {
+        showToast('⚠️ 請先完成 4 個步驟的投票選擇喔！');
         return;
       }
 
-      popConfetti(e.clientX, e.clientY);
-      const now = new Date();
-      const timestamp = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      btn.textContent = '送出中…';
 
-      const record = {
+      const voteData = {
+        time: new Date().toLocaleString('zh-TW'),
         name,
-        timestamp,
-        transport: state.transport,
-        lunch: state.lunch,
-        afternoon: state.afternoon,
-        dinner: `${state.dinner}（華泰店）`
+        transport: selections.transport,
+        lunch: selections.lunch,
+        afternoon: selections.afternoon,
+        dinner: `${selections.dinner}（華泰店）`
       };
 
-      const votes = getVotes();
-      votes.unshift(record);
-      saveVotes(votes);
+      const res = await submitVoteToCloud(voteData);
 
-      state.lastResultText = `【敬愛的小惠 行程投票】\n投票人：${name}\n🚄 交通：${state.transport}\n🍽️ 午餐：${state.lunch}\n🐠 下午：${state.afternoon}\n🛍️ 晚餐：${state.dinner}（華泰店）\n(想念是惠呼吸的痛 ✈️💖)`;
+      btn.disabled = false;
+      btn.textContent = '送出我的投票！';
+      popConfetti(e);
 
-      document.getElementById('successSummary').innerHTML = `
-        <div><span class="font-bold text-slate-400">投票人：</span><span class="font-black">${name}</span></div>
-        <div><span class="font-bold text-slate-400">交通方式：</span>${state.transport}</div>
-        <div><span class="font-bold text-slate-400">午餐餐廳：</span>${state.lunch}</div>
-        <div><span class="font-bold text-slate-400">下午行程：</span>${state.afternoon}</div>
-        <div><span class="font-bold text-slate-400">華泰晚餐：</span>${state.dinner}（華泰店）</div>
-      `;
-      document.getElementById('successModal').classList.remove('hidden');
-      showToast('投票成功送出！我們惠想你的', '🎉');
+      const summary = [
+        `✈️ 敬愛的小惠 你惠不惠再惠來 我們惠想你的`,
+        `👤 投票人：${voteData.name}`,
+        `🚄 交通方式：${voteData.transport}`,
+        `🍽️ 午餐：${voteData.lunch}`,
+        `🐠 下午行程：${voteData.afternoon}`,
+        `🛍️ 華泰晚餐：${voteData.dinner}`
+      ].join('\n');
+
+      document.getElementById('summaryText').textContent = summary;
+      document.getElementById('syncHint').textContent = res.ok
+        ? '🟢 已即時同步寫入 Google 試算表雲端資料庫！'
+        : '🟠 目前網路不穩，已先幫你暫存在本機瀏覽器。';
+      openModal('summaryModal');
     });
 
-    document.getElementById('btnCopyResult').addEventListener('click', (e) => {
-      triggerJelly(e.currentTarget);
-      const textarea = document.createElement('textarea');
-      textarea.value = state.lastResultText;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-      showToast('已複製投票結果，快貼到 LINE 群組！', '📋');
+    document.getElementById('copySummaryBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('summaryText').textContent);
+        showToast('📋 已複製！快貼到 LINE / IG 群組吧！');
+      } catch {
+        showToast('請手動選取上方文字複製喔');
+      }
     });
 
-    document.getElementById('btnCloseSuccess').addEventListener('click', () => {
-      document.getElementById('successModal').classList.add('hidden');
+    // =========================================================================
+    // Modal & 管理員後台（密碼 990414）
+    // =========================================================================
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    document.getElementById('openAdminBtn').addEventListener('click', () => {
+      document.getElementById('adminPwdInput').value = '';
+      document.getElementById('adminPwdError').textContent = '';
+      openModal('adminLoginModal');
     });
 
-    // ================= 後台管理與密碼驗證 =================
-    const passwordModal = document.getElementById('passwordModal');
-    const passwordCard = document.getElementById('passwordCard');
-    const adminPasswordInput = document.getElementById('adminPasswordInput');
-    const passwordError = document.getElementById('passwordError');
-
-    function openAdminFlow() {
-      if (state.isAdmin) {
-        switchToAdmin();
+    function tryUnlockAdmin() {
+      const input = document.getElementById('adminPwdInput');
+      const err = document.getElementById('adminPwdError');
+      if (input.value === ADMIN_PASSWORD) {
+        closeModal('adminLoginModal');
+        openModal('adminPanelModal');
+        refreshAdminDashboard();
       } else {
-        adminPasswordInput.value = '';
-        passwordError.classList.add('hidden');
-        adminPasswordInput.classList.remove('border-roseDeep');
-        passwordModal.classList.remove('hidden');
-        setTimeout(() => adminPasswordInput.focus(), 100);
+        err.textContent = '密碼錯誤，請再試一次！';
+        input.classList.remove('shake');
+        void input.offsetWidth;
+        input.classList.add('shake');
       }
     }
 
-    document.getElementById('btnCancelPassword').addEventListener('click', () => {
-      passwordModal.classList.add('hidden');
-      const activeBtn = navBtns.find(b => b.dataset.nav === state.activeNav) || navBtns[0];
-      moveNavPillTo(activeBtn);
+    document.getElementById('adminUnlockBtn').addEventListener('click', tryUnlockAdmin);
+    document.getElementById('adminPwdInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') tryUnlockAdmin();
     });
 
-    function verifyAdminPassword() {
-      if (adminPasswordInput.value === ADMIN_PASS) {
-        state.isAdmin = true;
-        passwordModal.classList.add('hidden');
-        switchToAdmin();
-        showToast('已成功解鎖管理者後台', '🔓');
-      } else {
-        passwordError.classList.remove('hidden');
-        adminPasswordInput.classList.add('border-roseDeep');
-        passwordCard.classList.remove('shake');
-        void passwordCard.offsetWidth;
-        passwordCard.classList.add('shake');
-        adminPasswordInput.value = '';
-        if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
-      }
-    }
+    document.getElementById('refreshAdminBtn').addEventListener('click', refreshAdminDashboard);
 
-    document.getElementById('btnConfirmPassword').addEventListener('click', verifyAdminPassword);
-    adminPasswordInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') verifyAdminPassword();
-    });
+    async function refreshAdminDashboard() {
+      const badge = document.getElementById('cloudStatusBadge');
+      badge.textContent = '⏳ 正在同步雲端投票資料…';
+      const { votes, source } = await fetchVotesFromCloud();
+      cachedAdminVotes = votes;
+      badge.textContent = source;
 
-    function switchToAdmin() {
-      document.getElementById('votingView').classList.add('hidden');
-      document.getElementById('floatingBar').classList.add('hidden');
-      document.getElementById('adminView').classList.remove('hidden');
-      moveNavPillTo(document.getElementById('btnOpenAdminNav'));
-      renderAdminDashboard();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function switchToVote() {
-      document.getElementById('adminView').classList.add('hidden');
-      document.getElementById('votingView').classList.remove('hidden');
-      document.getElementById('floatingBar').classList.remove('hidden');
-      const activeBtn = navBtns.find(b => b.dataset.nav === state.activeNav) || navBtns[0];
-      moveNavPillTo(activeBtn);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    document.getElementById('btnBackToVote').addEventListener('click', switchToVote);
-    document.getElementById('btnLogout').addEventListener('click', () => {
-      state.isAdmin = false;
-      switchToVote();
-      showToast('已登出後台', '👋');
-    });
-
-    function tally(votes, field) {
-      const counts = {};
-      votes.forEach(v => { counts[v[field]] = (counts[v[field]] || 0) + 1; });
-      return Object.entries(counts).sort((a, b) => b[1] - a[1]);
-    }
-
-    // Stat Cards 數字累加動畫
-    function animateCounter(el, target) {
-      const duration = 800;
-      const start = performance.now();
-      function step(now) {
-        const progress = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.round(eased * target).toLocaleString();
-        if (progress < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }
-
-    // 垂直 Bar Chart Grow 動畫
-    function renderVerticalBarChart(containerId, entries, total, barClass) {
-      const el = document.getElementById(containerId);
-      if (!entries.length) {
-        el.innerHTML = '<p class="text-sm text-slate-400 m-auto">目前尚無投票資料</p>';
-        return;
-      }
-      el.innerHTML = entries.map(([label, count], idx) => {
-        const pct = total ? Math.round((count / total) * 100) : 0;
-        const heightPct = Math.max(12, pct);
-        return `
-          <div class="flex-1 flex flex-col items-center justify-end h-full gap-1.5">
-            <span class="text-xs font-black text-slate-600 tabular-nums">${count}票 (${pct}%)</span>
-            <div class="w-full max-w-[72px] rounded-t-2xl ${barClass} bar-grow shadow-sm"
-                 style="height:${heightPct}%; animation-delay:${idx * 0.1}s"></div>
-            <span class="text-xs font-bold text-slate-700 truncate max-w-full">${label}</span>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // 橫向排行圖
-    function renderHorizontalBarChart(containerId, entries, total, barColor) {
-      const el = document.getElementById(containerId);
-      if (!entries.length) {
-        el.innerHTML = '<p class="text-sm text-slate-400">目前尚無投票資料</p>';
-        return;
-      }
-      el.innerHTML = entries.map(([label, count]) => {
-        const pct = total ? Math.round((count / total) * 100) : 0;
-        return `
-          <div class="space-y-1">
-            <div class="flex justify-between text-xs font-bold text-slate-700 gap-2">
-              <span class="truncate">${label}</span>
-              <span class="shrink-0 text-slate-500">${count} 票 (${pct}%)</span>
-            </div>
-            <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
-              <div class="h-full rounded-full ${barColor} transition-all duration-700" style="width:${pct}%"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderAdminDashboard() {
-      const votes = getVotes();
+      // 統計 KPI
       const total = votes.length;
+      const topOf = key => {
+        if (!total) return '尚無';
+        const counts = {};
+        votes.forEach(v => { const k = v[key] || '未填'; counts[k] = (counts[k] || 0) + 1; });
+        return Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0].replace('（華泰店）', '');
+      };
 
-      const tTally = tally(votes, 'transport');
-      const aTally = tally(votes, 'afternoon');
-      const lTally = tally(votes, 'lunch');
-      const dTally = tally(votes, 'dinner');
+      document.getElementById('adminStats').innerHTML = `
+        <div class="stat-card"><div class="stat-num">${total}</div><div style="font-size:0.8rem;font-weight:700;">總投票人數</div></div>
+        <div class="stat-card"><div class="stat-num" style="font-size:1.1rem;">${topOf('transport')}</div><div style="font-size:0.8rem;font-weight:700;margin-top:6px;">目前最高票交通</div></div>
+        <div class="stat-card"><div class="stat-num" style="font-size:1.1rem;">${topOf('afternoon')}</div><div style="font-size:0.8rem;font-weight:700;margin-top:6px;">目前最高票下午</div></div>
+      `;
 
-      animateCounter(document.getElementById('kpiTotal'), total);
-      document.getElementById('kpiTransport').textContent = tTally[0] ? `${tTally[0][0]} (${tTally[0][1]}票)` : '尚無資料';
-      document.getElementById('kpiLunch').textContent = lTally[0] ? `${lTally[0][0]} (${lTally[0][1]}票)` : '尚無資料';
-      document.getElementById('kpiDinner').textContent = dTally[0] ? `${dTally[0][0]} (${dTally[0][1]}票)` : '尚無資料';
+      // 繪製長條圖
+      const renderChart = (title, key) => {
+        const counts = {};
+        votes.forEach(v => { const k = v[key] || '未填'; counts[k] = (counts[k] || 0) + 1; });
+        const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+        if (!sorted.length) return `<div class="chart-group"><h4>${title}</h4><p style="font-size:0.84rem;color:#94A3B8;">目前還沒有投票紀錄</p></div>`;
+        const max = sorted[0][1] || 1;
+        return `
+          <div class="chart-group">
+            <h4>${title}</h4>
+            ${sorted.map(([label, cnt]) => `
+              <div class="bar-row">
+                <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${label}">${label}</div>
+                <div class="bar-track"><div class="bar-fill" data-scale="${cnt / max}"></div></div>
+                <div style="font-weight:800;text-align:right;">${cnt} 票</div>
+              </div>
+            `).join('')}
+          </div>`;
+      };
 
-      renderVerticalBarChart('chartTransport', tTally, total, 'bg-gradient-to-t from-sky-500 to-sky-300');
-      renderVerticalBarChart('chartAfternoon', aTally, total, 'bg-gradient-to-t from-purple-500 to-purple-300');
-      renderHorizontalBarChart('chartLunch', lTally, total, 'bg-coral');
-      renderHorizontalBarChart('chartDinner', dTally, total, 'bg-amber-400');
+      document.getElementById('adminCharts').innerHTML =
+        renderChart('🚄 交通方式得票', 'transport') +
+        renderChart('🍽️ 午餐餐廳得票', 'lunch') +
+        renderChart('🐠 下午行程得票', 'afternoon') +
+        renderChart('🛍️ 華泰晚餐得票', 'dinner');
 
-      const tbody = document.getElementById('voterTableBody');
-      if (!votes.length) {
-        tbody.innerHTML = '<tr><td colspan="6" class="text-center py-8 text-slate-400">目前還沒有人投票喔～</td></tr>';
-      } else {
-        tbody.innerHTML = votes.map(v => `
-          <tr class="hover:bg-rose-50/40 transition">
-            <td class="py-3 px-3 font-bold text-slate-800 whitespace-nowrap">${v.name}</td>
-            <td class="py-3 px-3 text-xs text-slate-500 whitespace-nowrap">${v.timestamp}</td>
-            <td class="py-3 px-3 whitespace-nowrap">${v.transport}</td>
-            <td class="py-3 px-3 whitespace-nowrap">${v.lunch}</td>
-            <td class="py-3 px-3 whitespace-nowrap">${v.afternoon}</td>
-            <td class="py-3 px-3 whitespace-nowrap">${v.dinner}</td>
-          </tr>
-        `).join('');
-      }
+      setTimeout(() => {
+        document.querySelectorAll('#adminCharts .bar-fill').forEach(el => {
+          el.style.transform = `scaleX(${el.dataset.scale})`;
+        });
+      }, 60);
+
+      // 渲染明細表
+      document.getElementById('adminTableBody').innerHTML = votes.slice().reverse().map(v => `
+        <tr>
+          <td>${v.time || ''}</td>
+          <td><strong>${v.name || ''}</strong></td>
+          <td>${v.transport || ''}</td>
+          <td>${v.lunch || ''}</td>
+          <td>${v.afternoon || ''}</td>
+          <td>${v.dinner || ''}</td>
+        </tr>
+      `).join('');
     }
 
-    // 匯出 CSV
-    document.getElementById('btnExportCsv').addEventListener('click', (e) => {
-      triggerJelly(e.currentTarget);
-      const votes = getVotes();
-      if (!votes.length) { showToast('目前沒有資料可以匯出喔！', 'ℹ️'); return; }
-      const header = ['姓名', '投票時間', '交通', '午餐', '下午', '華泰晚餐'];
-      const rows = votes.map(v => [v.name, v.timestamp, v.transport, v.lunch, v.afternoon, v.dinner]
-        .map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','));
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      if (!cachedAdminVotes.length) {
+        showToast('目前沒有資料可以匯出喔');
+        return;
+      }
+      const header = ['投票時間', '投票人', '交通方式', '午餐', '下午行程', '華泰晚餐'];
+      const rows = cachedAdminVotes.map(v => [v.time, v.name, v.transport, v.lunch, v.afternoon, v.dinner]
+        .map(s => `"${String(s || '').replace(/"/g, '""')}"`).join(','));
       const csv = '\uFEFF' + [header.join(','), ...rows].join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = '小惠行程投票統計.csv';
+      a.href = URL.createObjectURL(blob);
+      a.download = '小惠桃園一日遊投票結果.csv';
       a.click();
-      URL.revokeObjectURL(url);
-      showToast('CSV 報表已下載！', '📥');
+      showToast('⬇️ CSV 報表已開始下載！');
     });
 
-    // 清空資料
-    const confirmModal = document.getElementById('confirmModal');
-    document.getElementById('btnClearData').addEventListener('click', () => confirmModal.classList.remove('hidden'));
-    document.getElementById('btnCancelClear').addEventListener('click', () => confirmModal.classList.add('hidden'));
-    document.getElementById('btnConfirmClear').addEventListener('click', () => {
-      localStorage.removeItem(STORAGE_KEY);
-      confirmModal.classList.add('hidden');
-      renderAdminDashboard();
-      showToast('已清空所有投票紀錄', '🗑️');
+    // 搜尋事件
+    document.getElementById('dinnerSearch').addEventListener('input', e => {
+      dinnerKeyword = e.target.value;
+      renderDinner();
+      bindSpotlight();
     });
 
-    // 初始化渲染與滑塊定位
-    renderTransport();
-    renderLunch();
-    renderAfternoon();
-    renderDinnerFilters();
-    renderDinner();
-    updateSummaryBar();
-
-    window.addEventListener('load', () => {
-      moveNavPillTo(navBtns[0]);
-      positionSegSlider('lunchSegControl', 'lunchSegSlider', '.lunch-filter-btn.text-white');
-      positionSegSlider('dinnerSegControl', 'dinnerSegSlider', '.dinner-filter-btn.active');
-    });
-    window.addEventListener('resize', () => {
-      const activeKey = state.isAdmin ? 'admin' : state.activeNav;
-      moveNavPillTo(navBtns.find(b => b.dataset.nav === activeKey) || navBtns[0]);
-      positionSegSlider('lunchSegControl', 'lunchSegSlider', '.lunch-filter-btn.text-white');
-      positionSegSlider('dinnerSegControl', 'dinnerSegSlider', '.dinner-filter-btn.active');
-    });
+    // 初始化
+    renderAll();
+    updateProgress();
+    initSlidingNav();
+    initSegmented('lunchSeg', f => { lunchFilter = f; renderLunch(); bindSpotlight(); });
+    initSegmented('dinnerSeg', f => { dinnerFilter = f; renderDinner(); bindSpotlight(); });
+    initFadeUp();
   </script>
 </body>
 </html>
